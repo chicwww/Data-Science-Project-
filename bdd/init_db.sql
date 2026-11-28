@@ -892,6 +892,18 @@ INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certifi
  'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
 ('Limite : la zone géographique est une variable active',
  'La zone géographique a servi à construire les classes : dire qu''elle est le facteur le plus discriminant est en partie circulaire. L''interprétation est reformulée en homogénéité des profils dans une même zone.',
+ 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
+('Contexte du commanditaire et biais territorial',
+ 'Le rapport de changements et le message destiné au commanditaire traduisent les classes en enjeux d''admission, avec l''objectif de réduire le biais territorial.',
+ 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
+('Courbe du coude et tableau d''inertie',
+ 'Le choix de trois classes est justifié par la courbe du coude et par un tableau qui compare les partitions de 2 à 6 classes.',
+ 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
+('Associations du V de Cramer commentées',
+ 'Seules les associations avec un V de Cramer d''au moins 0,30 sont retenues, et chacune reçoit une interprétation au lieu d''une simple carte de chaleur.',
+ 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
+('Correction du libellé « Non-boursiers »',
+ 'Un groupe étiqueté « Non-boursiers » contenait environ 35 % de boursiers, soit la moyenne nationale : le libellé dépend désormais du taux réel et une ligne de référence à 35 % est ajoutée.',
  'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL);
 
 -- (titre de la preuve, AC démontré) : le déclencheur vérifie chaque ligne
@@ -904,7 +916,11 @@ FROM (VALUES
     ('Classification sur les résultats de l''ACM', 'AC22.01'),
     ('ACM sur les variables qualitatives des candidats', 'AC22.03'),
     ('CAH, dendrogramme et courbe d''inertie', 'AC22.03'),
-    ('Limite : la zone géographique est une variable active', 'AC22.05')
+    ('Limite : la zone géographique est une variable active', 'AC22.05'),
+    ('Contexte du commanditaire et biais territorial', 'AC23.01'),
+    ('Courbe du coude et tableau d''inertie', 'AC23.02'),
+    ('Associations du V de Cramer commentées', 'AC23.03'),
+    ('Correction du libellé « Non-boursiers »', 'AC23.04')
 ) AS v(titre, code_ac)
 JOIN preuve p ON p.titre = v.titre;
 
@@ -921,7 +937,13 @@ FROM (VALUES
     ('CAH, dendrogramme et courbe d''inertie', 1, 's402_dendrogramme.png', 'Code du dendrogramme'),
     ('CAH, dendrogramme et courbe d''inertie', 2, 's402_courbe_inertie.png', 'Onglet Classification de l''application'),
     ('Limite : la zone géographique est une variable active', 1, 's402_limite_code.png', 'Code'),
-    ('Limite : la zone géographique est une variable active', 2, 's402_limite_rapport.png', 'Rapport de changements')
+    ('Limite : la zone géographique est une variable active', 2, 's402_limite_rapport.png', 'Rapport de changements'),
+    ('Contexte du commanditaire et biais territorial', 1, 's402_rapport_changements.png', 'Rapport de changements'),
+    ('Contexte du commanditaire et biais territorial', 2, 's402_zones.png', 'Regroupement des zones géographiques'),
+    ('Contexte du commanditaire et biais territorial', 3, 's402_message_commanditaire.png', 'Message au commanditaire'),
+    ('Courbe du coude et tableau d''inertie', 1, 's402_courbe_coude.png', NULL),
+    ('Associations du V de Cramer commentées', 1, 's402_v_cramer.png', NULL),
+    ('Correction du libellé « Non-boursiers »', 1, 's402_non_boursiers.png', NULL)
 ) AS v(titre, ordre, fichier, legende)
 JOIN preuve p ON p.titre = v.titre;
 
