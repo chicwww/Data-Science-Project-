@@ -761,6 +761,8 @@ INSERT INTO projet (titre, type, annee, description, code_sae) VALUES
  'Ce site : base PostgreSQL lancée dans Docker, serveur Express qui expose une API, pages qui affichent les données avec Chart.js.', 'PORTFOLIO.S5'),
 ('Analyse multivariée de candidatures (SAÉ 4.02)', 'Projet de formation', 2026,
  'Restitution d''une analyse multivariée des candidatures à la filière Santé de l''UBFC : préparation avec KNIME, anonymisation avec ARX (k-anonymat k = 5, l-diversité l = 3), ACM puis classification ascendante hiérarchique en 3 classes, application R Shiny pour un commanditaire non statisticien. Projet en équipe de 3 : 80 h au total, dont 41 h pour ma part (anonymisation, application Shiny et analyse statistique).', 'SAE4.02'),
+('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Projet de formation', 2026,
+ 'Application Dash de réservation de repas d''un restaurant universitaire, alimentée par un fichier Excel : deux profils (administrateur et étudiant), cinq onglets, indicateurs pour le gestionnaire et génération automatique des menus des semaines suivantes.', 'SAE4.VCOD.01'),
 ('Atlas démographique des communes françaises', 'Projet personnel', 2026,
  'Exploration et visualisation des données INSEE 2016-2022 sur les communes françaises.', NULL),
 ('BRICOLIB : location d''outils de bricolage (SAÉ)', 'Projet de formation', 2025,
@@ -774,7 +776,7 @@ INSERT INTO technologie (nom, categorie) VALUES
 ('matplotlib', 'Visualisation'), ('Plotly', 'Visualisation'), ('Power BI', 'Visualisation'), ('Shiny', 'Visualisation'),
 ('Streamlit', 'Visualisation'), ('Chart.js', 'Visualisation'), ('scikit-learn', 'Machine learning'), ('HTML', 'Web'),
 ('Node.js', 'Web'), ('Express', 'Web'), ('KNIME', 'Outil'), ('ARX', 'Outil'),
-('Docker', 'Outil'), ('Leaflet', 'Visualisation'), ('FactoMineR', 'Statistique');
+('Docker', 'Outil'), ('Dash', 'Visualisation'), ('Leaflet', 'Visualisation'), ('FactoMineR', 'Statistique');
 
 -- (titre du projet, nom de la technologie) : on retrouve les identifiants par jointure
 INSERT INTO projet_technologie (id_projet, id_techno)
@@ -794,6 +796,10 @@ FROM (VALUES
     ('Analyse multivariée de candidatures (SAÉ 4.02)', 'Shiny'),
     ('Analyse multivariée de candidatures (SAÉ 4.02)', 'FactoMineR'),
     ('Analyse multivariée de candidatures (SAÉ 4.02)', 'Leaflet'),
+    ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Python'),
+    ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Dash'),
+    ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Plotly'),
+    ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'pandas'),
     ('Atlas démographique des communes françaises', 'Python'),
     ('Atlas démographique des communes françaises', 'pandas'),
     ('Atlas démographique des communes françaises', 'matplotlib'),
@@ -872,6 +878,21 @@ INSERT INTO langue (nom, niveau) VALUES
 -- Preuves : tirées de mes fiches portfolio (fiches AC, fiche SAÉ 4.02, fiche de stage), ajoutées petit à petit.
 -- Les preuves du stage sont décrites sans capture : la plateforme du stage est confidentielle.
 INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certificat) VALUES
+('Section « Fichier Excel » du README',
+ 'Le README décrit chaque feuille du fichier source et ses colonnes : c''est le contrat de données entre le fichier et l''application.',
+ 'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
+('Fonction load_all_excel() : une seule source',
+ 'Un seul fichier alimente tout le tableau de bord ; une modification de la source se propage à tous les onglets.',
+ 'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
+('Fonction build_orders() : feuilles hétérogènes',
+ 'Les commandes sont reconstruites à partir de feuilles Excel de structures différentes (identifiants résolus en noms, colonnes renommées).',
+ 'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
+('Fonction _require() et README',
+ 'Un fichier manquant déclenche une erreur explicite qui indique quoi faire.',
+ 'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
+('Imports Dash et composants Bootstrap',
+ 'L''application assemble Dash, dash_bootstrap_components, Plotly et pandas plutôt que de tout réimplémenter.',
+ 'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
 ('Préparation des variables des candidats',
  'La fonction de chargement structure les variables (sexe, statut boursier, type de bac, zone géographique) après avoir compris la logique de la filière Santé de l''UBFC.',
  'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
@@ -910,6 +931,11 @@ INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certifi
 INSERT INTO preuve_ac (id_preuve, code_ac)
 SELECT p.id_preuve, v.code_ac
 FROM (VALUES
+    ('Section « Fichier Excel » du README', 'AC21.01'),
+    ('Fonction load_all_excel() : une seule source', 'AC21.02'),
+    ('Fonction build_orders() : feuilles hétérogènes', 'AC21.03'),
+    ('Fonction _require() et README', 'AC21.04'),
+    ('Imports Dash et composants Bootstrap', 'AC21.05'),
     ('Préparation des variables des candidats', 'AC21.01'),
     ('Unification de la palette de couleurs', 'AC21.04'),
     ('Packages R de l''application Shiny', 'AC21.05'),
@@ -928,6 +954,11 @@ JOIN preuve p ON p.titre = v.titre;
 INSERT INTO preuve_image (id_preuve, ordre, fichier, legende)
 SELECT p.id_preuve, v.ordre, v.fichier, v.legende
 FROM (VALUES
+    ('Section « Fichier Excel » du README', 1, 's401_readme_fichier_excel.png', NULL),
+    ('Fonction load_all_excel() : une seule source', 1, 's401_load_all_excel.png', NULL),
+    ('Fonction build_orders() : feuilles hétérogènes', 1, 's401_build_orders.png', NULL),
+    ('Fonction _require() et README', 1, 's401_require.png', NULL),
+    ('Imports Dash et composants Bootstrap', 1, 's401_imports.png', NULL),
     ('Préparation des variables des candidats', 1, 's402_data_preparation.png', NULL),
     ('Unification de la palette de couleurs', 1, 's402_palette_code.png', 'Code'),
     ('Unification de la palette de couleurs', 2, 's402_palette_rapport.png', 'Rapport de modifications'),
