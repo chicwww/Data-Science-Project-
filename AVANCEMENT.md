@@ -132,6 +132,12 @@ La maquette précède l'architecture. L'architecture précède la partie serveur
 - Reste à faire avant le 30 novembre : rattacher chaque preuve au bon apprentissage critique, compléter les certificats sans date et relire `data/projets.csv`
 - L'interrogation du 11 décembre est dans deux semaines : la préparation reste en cours
 
+### Point du 30 novembre
+- Depuis le 27 novembre, le dépôt reçoit des preuves de la SAÉ 4.02 pour les compétences Analyser (27 novembre) et Valoriser (28 novembre), puis la SAÉ 4.01 avec ses preuves Traiter (29 novembre) : captures dans `client/preuves/` et lignes dans `bdd/init_db.sql`
+- La séance de projet du 30 novembre (2h, interactions : filtres et sélecteurs) est prévue aujourd'hui : son déroulement est à confirmer, elle reste « À faire » dans le suivi et dans le diagramme de Gantt
+- Le déroulement du TD4 et de la séance de projet du 24 novembre reste à confirmer
+- La séance de projet du 2 décembre (3h, tests et finalisation) suit dans deux jours ; l'interrogation du 11 décembre est dans onze jours, la préparation reste en cours
+
 ### TD2, 23 novembre
 - Cours sur l'architecture client-serveur : rôle du client, du serveur et du SGBD, protocole HTTP, méthodes et CRUD, codes de statut, routes et paramètres, format JSON, injection SQL et validation des données
 - Comparaison de Laragon et Docker
