@@ -763,6 +763,8 @@ INSERT INTO projet (titre, type, annee, description, code_sae) VALUES
  'Restitution d''une analyse multivariée des candidatures à la filière Santé de l''UBFC : préparation avec KNIME, anonymisation avec ARX (k-anonymat k = 5, l-diversité l = 3), ACM puis classification ascendante hiérarchique en 3 classes, application R Shiny pour un commanditaire non statisticien. Projet en équipe de 3 : 80 h au total, dont 41 h pour ma part (anonymisation, application Shiny et analyse statistique).', 'SAE4.02'),
 ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Projet de formation', 2026,
  'Application Dash de réservation de repas d''un restaurant universitaire, alimentée par un fichier Excel : deux profils (administrateur et étudiant), cinq onglets, indicateurs pour le gestionnaire et génération automatique des menus des semaines suivantes.', 'SAE4.VCOD.01'),
+('Collecte automatisée de données web (SAÉ 3.01)', 'Projet de formation', 2025,
+ 'Partie 1 : extraction automatique des dates clés de conférences scientifiques (BeautifulSoup, expressions régulières), exportées en JSON, HTML et ICS et affichées dans un calendrier FullCalendar servi par Flask. Partie 2 : tableau de bord d''analyse des joueuses du top 50 WTA, avec tests d''hypothèse.', 'SAE3.VCOD.01'),
 ('Atlas démographique des communes françaises', 'Projet personnel', 2026,
  'Exploration et visualisation des données INSEE 2016-2022 sur les communes françaises.', NULL),
 ('BRICOLIB : location d''outils de bricolage (SAÉ)', 'Projet de formation', 2025,
@@ -776,7 +778,8 @@ INSERT INTO technologie (nom, categorie) VALUES
 ('matplotlib', 'Visualisation'), ('Plotly', 'Visualisation'), ('Power BI', 'Visualisation'), ('Shiny', 'Visualisation'),
 ('Streamlit', 'Visualisation'), ('Chart.js', 'Visualisation'), ('scikit-learn', 'Machine learning'), ('HTML', 'Web'),
 ('Node.js', 'Web'), ('Express', 'Web'), ('KNIME', 'Outil'), ('ARX', 'Outil'),
-('Docker', 'Outil'), ('Dash', 'Visualisation'), ('Leaflet', 'Visualisation'), ('FactoMineR', 'Statistique');
+('Docker', 'Outil'), ('Dash', 'Visualisation'), ('Leaflet', 'Visualisation'), ('FactoMineR', 'Statistique'),
+('BeautifulSoup', 'Data engineering'), ('Selenium', 'Data engineering'), ('Flask', 'Web');
 
 -- (titre du projet, nom de la technologie) : on retrouve les identifiants par jointure
 INSERT INTO projet_technologie (id_projet, id_techno)
@@ -800,6 +803,11 @@ FROM (VALUES
     ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Dash'),
     ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'Plotly'),
     ('Tableau de bord du restaurant universitaire (SAÉ 4.01)', 'pandas'),
+    ('Collecte automatisée de données web (SAÉ 3.01)', 'Python'),
+    ('Collecte automatisée de données web (SAÉ 3.01)', 'BeautifulSoup'),
+    ('Collecte automatisée de données web (SAÉ 3.01)', 'Selenium'),
+    ('Collecte automatisée de données web (SAÉ 3.01)', 'Flask'),
+    ('Collecte automatisée de données web (SAÉ 3.01)', 'HTML'),
     ('Atlas démographique des communes françaises', 'Python'),
     ('Atlas démographique des communes françaises', 'pandas'),
     ('Atlas démographique des communes françaises', 'matplotlib'),
@@ -878,6 +886,18 @@ INSERT INTO langue (nom, niveau) VALUES
 -- Preuves : tirées de mes fiches portfolio (fiches AC, fiche SAÉ 4.02, fiche de stage), ajoutées petit à petit.
 -- Les preuves du stage sont décrites sans capture : la plateforme du stage est confidentielle.
 INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certificat) VALUES
+('Structure JSON hiérarchique des conférences',
+ 'Les données extraites sont rangées en trois niveaux (metadata, conferences, delays) : les délais dépendent des conférences, et la structure reflète cette relation.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Classe DatePatternMatcher : formats de dates hétérogènes',
+ 'Plusieurs expressions régulières isolent les formats de dates rencontrés sur les sites (DD/MM/YYYY ou Month DD, YYYY) au lieu d''une règle unique trop permissive.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Section « Dépannage » du README',
+ 'Le README documente les problèmes courants (aucune date trouvée, erreurs de parsing, délais dépassés) et le mode debug.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Bibliothèques Python du collecteur',
+ 'Le collecteur s''appuie sur des briques existantes : requests, BeautifulSoup, python-dateutil, json.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
 ('Section « Fichier Excel » du README',
  'Le README décrit chaque feuille du fichier source et ses colonnes : c''est le contrat de données entre le fichier et l''application.',
  'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
@@ -955,6 +975,10 @@ INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certifi
 INSERT INTO preuve_ac (id_preuve, code_ac)
 SELECT p.id_preuve, v.code_ac
 FROM (VALUES
+    ('Structure JSON hiérarchique des conférences', 'AC21.01'),
+    ('Classe DatePatternMatcher : formats de dates hétérogènes', 'AC21.03'),
+    ('Section « Dépannage » du README', 'AC21.04'),
+    ('Bibliothèques Python du collecteur', 'AC21.05'),
     ('Section « Fichier Excel » du README', 'AC21.01'),
     ('Fonction load_all_excel() : une seule source', 'AC21.02'),
     ('Fonction build_orders() : feuilles hétérogènes', 'AC21.03'),
@@ -986,6 +1010,10 @@ JOIN preuve p ON p.titre = v.titre;
 INSERT INTO preuve_image (id_preuve, ordre, fichier, legende)
 SELECT p.id_preuve, v.ordre, v.fichier, v.legende
 FROM (VALUES
+    ('Structure JSON hiérarchique des conférences', 1, 's301_json_hierarchique.png', NULL),
+    ('Classe DatePatternMatcher : formats de dates hétérogènes', 1, 's301_date_pattern_matcher.png', NULL),
+    ('Section « Dépannage » du README', 1, 's301_readme_depannage.png', NULL),
+    ('Bibliothèques Python du collecteur', 1, 's301_imports.png', NULL),
     ('Section « Fichier Excel » du README', 1, 's401_readme_fichier_excel.png', NULL),
     ('Fonction load_all_excel() : une seule source', 1, 's401_load_all_excel.png', NULL),
     ('Fonction build_orders() : feuilles hétérogènes', 1, 's401_build_orders.png', NULL),
