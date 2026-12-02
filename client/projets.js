@@ -75,7 +75,8 @@ async function chargerDetail(id) {
           <h3>${esc(pr.titre)}</h3>
           <p class="secondaire petit">${esc(pr.texte)}</p>
         </div>`).join("")}</div>`}`;
-  zone.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  zone.scrollIntoView({ behavior: sansAnimation ? "auto" : "smooth", block: "nearest" });
   zone.querySelector("h2").focus({ preventScroll: true });   // le clavier et le lecteur d'écran suivent le détail
   document.getElementById("fermer-detail").addEventListener("click", () => {
     zone.hidden = true;

@@ -108,6 +108,14 @@ details.depliable[open] { border-color: var(--accent); }
 details.depliable .detail { border-top: 1px solid var(--bord); margin-top: 10px; padding-top: 10px; }
 .liens { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+/* Contour visible au clavier sur les liens, boutons et menus déroulants */
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu a.bouton:focus-visible, .bouton:focus-visible { outline-color: var(--encre); }
+
+/* Moins d'animations pour les personnes qui l'ont demandé dans leur système */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
 
 /* ---------- Pied de page ---------- */
 .pied { border-top: 1px solid var(--bord); padding: 24px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--gris); }
