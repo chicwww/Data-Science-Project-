@@ -134,7 +134,11 @@ async function chargerPublications() {
     </div>`).join("");
 }
 
-chargerFrise();
-chargerPublications();
-chargerHeuresParAnnee();
-chargerCertificatsEtLangues();
+// Chaque bloc est chargé à part : si une route échoue, les autres blocs restent affichés
+chargerFrise().catch(err => { console.error(err); afficherErreur(document.getElementById("detail")); });
+chargerPublications().catch(err => { console.error(err); afficherErreur(document.getElementById("publications")); });
+chargerHeuresParAnnee().catch(err => {
+  console.error(err);
+  afficherErreur(document.getElementById("graphique-annees").parentElement);
+});
+chargerCertificatsEtLangues().catch(err => { console.error(err); afficherErreur(document.getElementById("certificats")); });
