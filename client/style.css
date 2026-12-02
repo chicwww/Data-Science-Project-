@@ -63,6 +63,7 @@ label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 4px; }
 .frise li.actif .titre { color: var(--accent-fonce); }
 .frise .date { font-size: 14px; color: var(--gris); }
 .frise .titre { font-weight: 600; }
+.frise li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Graphiques et images ---------- */
 .graphique { position: relative; height: 320px; }

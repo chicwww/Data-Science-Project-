@@ -26,7 +26,7 @@ async function chargerFrise() {
 function afficherFrise(categorie) {
   const visibles = etapes.filter(e => categorie === "Tout" || e.categorie === categorie);
   document.getElementById("frise").innerHTML = visibles.map((e, i) => `
-    <li data-index="${etapes.indexOf(e)}">
+    <li data-index="${etapes.indexOf(e)}" tabindex="0" role="button" aria-controls="detail">
       <div class="date">${moisAnnee(e.debut)} – ${moisAnnee(e.fin)} · ${esc(e.categorie)}</div>
       <div class="titre">${esc(e.titre)}</div>
       <div class="secondaire petit">${esc(e.lieu)}</div>
@@ -35,14 +35,19 @@ function afficherFrise(categorie) {
   // Un clic sur une étape affiche son détail
   document.querySelectorAll("#frise li").forEach(li => {
     li.addEventListener("click", () => afficherDetail(Number(li.dataset.index)));
+    li.addEventListener("keydown", ev => {      // au clavier : Entrée ou Espace
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); afficherDetail(Number(li.dataset.index)); }
+    });
   });
   if (visibles.length > 0) afficherDetail(etapes.indexOf(visibles[0]));
 }
 
 function afficherDetail(index) {
   const e = etapes[index];
-  document.querySelectorAll("#frise li").forEach(li =>
-    li.classList.toggle("actif", Number(li.dataset.index) === index));
+  document.querySelectorAll("#frise li").forEach(li => {
+    li.classList.toggle("actif", Number(li.dataset.index) === index);
+    li.setAttribute("aria-pressed", Number(li.dataset.index) === index);
+  });
   document.getElementById("detail").innerHTML = `
     <p class="secondaire petit">${esc(e.categorie)} · ${moisAnnee(e.debut)} – ${moisAnnee(e.fin)}</p>
     <h2>${esc(e.titre)}</h2>
