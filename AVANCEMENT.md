@@ -138,6 +138,18 @@ La maquette précède l'architecture. L'architecture précède la partie serveur
 - Le déroulement du TD4 et de la séance de projet du 24 novembre reste à confirmer
 - La séance de projet du 2 décembre (3h, tests et finalisation) suit dans deux jours ; l'interrogation du 11 décembre est dans onze jours, la préparation reste en cours
 
+### Point du 2 décembre
+- Changements poussés sur le dépôt aujourd'hui (visibles dans l'historique Git), qui correspondent à la tâche « Tests, corrections et amélioration de l'interface » :
+  - gestion des erreurs : les erreurs de l'API sont détectées côté client et chaque page affiche un message si une route ne répond pas ; état de chargement de la liste des projets
+  - accessibilité : lien « Aller au contenu », page en cours signalée dans le menu, frise et tableau des compétences utilisables au clavier, description des graphiques, contour de focus visible
+  - graphiques : info-bulles en heures, en pourcentage et en nombre de projets, barre de la technologie filtrée mise en avant, nombres au format français
+  - interactions : filtres des projets gardés dans l'adresse, outils de l'accueil reliés à la page Projets filtrée, bouton pour fermer le détail d'un projet
+  - serveur : erreur 404 en JSON pour une route inconnue, route `/api/sante`, message clair si le mot de passe de la base manque, tests des routes (`npm test`)
+  - affichage sur téléphone des filtres, du menu et du pied de page ; README et `data/README.md` mis à jour
+- La séance de projet du 2 décembre (3h, tests et finalisation) est prévue aujourd'hui : son déroulement est à confirmer, elle reste « À faire » dans le suivi et dans le diagramme de Gantt
+- Le déroulement du TD4 et des séances de projet du 24 et du 30 novembre reste à confirmer
+- L'interrogation du 11 décembre est dans neuf jours, la préparation reste en cours
+
 ### TD2, 23 novembre
 - Cours sur l'architecture client-serveur : rôle du client, du serveur et du SGBD, protocole HTTP, méthodes et CRUD, codes de statut, routes et paramètres, format JSON, injection SQL et validation des données
 - Comparaison de Laragon et Docker
