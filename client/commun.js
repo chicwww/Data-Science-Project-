@@ -6,6 +6,8 @@
 async function chargerJSON(url) {
   const res = await fetch(url);
   const data = await res.json();
+  // Une réponse 400, 404 ou 500 contient { error: "..." } : on la signale au lieu de l'afficher comme des données
+  if (!res.ok) throw new Error(data.error || `Erreur ${res.status} sur ${url}`);
   console.log(`Données reçues de ${url} :`, data);   // visible dans F12 > Console
   return data;
 }
@@ -40,4 +42,9 @@ function pastille(etat, prefixe = "") {
   if (!etat) return "";
   const classe = etat === "Acquis" ? "acquis" : "en-cours";
   return `<span class="pastille ${classe}">${esc(prefixe + etat)}</span>`;
+}
+
+// Message d'erreur affiché dans une zone de la page quand le serveur ne répond pas
+function afficherErreur(zone, message = "Impossible de charger les données. Vérifiez que le serveur est lancé.") {
+  zone.innerHTML = `<p class="erreur" role="alert">${esc(message)}</p>`;
 }

@@ -22,6 +22,7 @@ p { margin: 0 0 12px; }
 a { color: var(--accent-fonce); }
 .secondaire { color: var(--gris); }
 .petit { font-size: 14px; }
+.erreur { color: var(--accent-fonce); font-weight: 600; }
 
 /* ---------- En-tête et menu ---------- */
 .entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
