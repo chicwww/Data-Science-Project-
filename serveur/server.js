@@ -86,6 +86,11 @@ async function afficherTable(pool, nomTable) {
 // 4️⃣ Lancer le serveur après préparation de la base
 // ==============================
 async function startServer() {
+  // Sans mot de passe, la connexion à PostgreSQL échoue avec un message peu clair : on prévient tout de suite
+  if (!process.env.POSTGRES_PASSWORD) {
+    console.error("❌ POSTGRES_PASSWORD n'est pas défini : créez le fichier .env à la racine du dépôt (voir le README).");
+    process.exit(1);
+  }
   try {
     await ensureDatabase();
     await initTables();
