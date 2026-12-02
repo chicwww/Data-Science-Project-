@@ -79,8 +79,11 @@ async function chargerTechnologies() {
     options: {
       indexAxis: "y",                                   // barres horizontales
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { x: { ticks: { stepSize: 1 } } },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x} projet${ctx.parsed.x > 1 ? "s" : ""} · cliquez pour filtrer` } }
+      },
+      scales: { x: { ticks: { stepSize: 1 }, title: { display: true, text: "Nombre de projets" } } },
       onClick: (evt, elements) => {                     // clic sur une barre = filtre par technologie
         if (elements.length > 0) {
           choixTechno.value = technos[elements[0].index].nom;
