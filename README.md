@@ -96,6 +96,9 @@ Pour arrêter la base : `docker compose down` (les données sont conservées dan
 | `GET /api/preuves`, `GET /api/preuve/:id` | preuves |
 | `GET /api/couverture` | nombre de preuves par apprentissage critique |
 | `GET /api/sae` | SAÉ du programme national et compétences ciblées |
+| `GET /api/sante` | état du serveur et de la base (nombre de preuves), code 503 si la base ne répond pas |
+
+Une route de l'API qui n'existe pas renvoie une erreur 404 au format JSON.
 
 Les images (`/preuves/<fichier>`) et les pages sont servies par la route statique du dossier `client/`.
 

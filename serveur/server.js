@@ -405,6 +405,17 @@ async function startServer() {
       }
     });
 
+    // État du serveur et de la base : utile pour vérifier l'installation (Codespace, Docker)
+    app.get("/api/sante", async (req, res) => {
+      try {
+        const { rows } = await pool.query("SELECT COUNT(*)::int AS nb_preuves FROM preuve;");
+        res.json({ serveur: "ok", base: "ok", nb_preuves: rows[0].nb_preuves });
+      } catch (err) {
+        console.error(err);
+        res.status(503).json({ serveur: "ok", base: "injoignable", error: "La base de données ne répond pas" });
+      }
+    });
+
     // Route API inconnue : réponse JSON 404 (au lieu de la page HTML d'Express), après toutes les routes
     app.use("/api", (req, res) => {
       res.status(404).json({ error: `Route inconnue : ${req.method} ${req.originalUrl}` });
