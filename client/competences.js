@@ -57,7 +57,11 @@ async function loadData() {
     data: { labels: labelsComp, datasets: [{ label: "Répartition des heures", data: heuresComp, backgroundColor: couleurMap.bar, borderColor: "white", borderWidth: 2 }] },
     options: {
       responsive:true, maintainAspectRatio:false,
-      plugins:{title:{display:true,text:"Répartition des heures (camembert)"},legend:{position:"bottom"}},
+      plugins:{title:{display:true,text:"Répartition des heures (camembert)"},legend:{position:"bottom"},
+        tooltip:{callbacks:{label: ctx => {   // heures et part du total, ex. « 402 h (17 %) »
+          const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+          return ` ${ctx.parsed} h (${Math.round(ctx.parsed / total * 100)} %)`;
+        }}}},
       onClick:(evt,elements)=>{ if(elements.length>0) highlightSelection(labelsComp[elements[0].index]); }
     }
   });
