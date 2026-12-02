@@ -593,7 +593,7 @@ ORDER BY s.id_annee, a.id_competence;
 
 -- ############################################################################
 --  2. MON PARCOURS
---  Sources : mon profil LinkedIn, mes certificats, data/projets.csv
+--  Sources : mon profil LinkedIn, mes certificats, mes fiches portfolio
 -- ############################################################################
 SET search_path = portfolio, referentiel;
 
