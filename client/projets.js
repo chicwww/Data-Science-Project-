@@ -62,7 +62,8 @@ async function chargerDetail(id) {
   const zone = document.getElementById("detail-projet");
   zone.hidden = false;
   zone.innerHTML = `
-    <h2>${esc(p.titre)}</h2>
+    <button class="filtre fermer" id="fermer-detail" aria-label="Fermer le détail du projet">Fermer</button>
+    <h2 tabindex="-1">${esc(p.titre)}</h2>
     <p class="secondaire">${esc(p.description)}</p>
     <p>${p.technologies.map(t => `<span class="etiquette">${esc(t.nom)}</span>`).join("")}</p>
     <h3>Apprentissages critiques démontrés</h3>
@@ -75,6 +76,11 @@ async function chargerDetail(id) {
           <p class="secondaire petit">${esc(pr.texte)}</p>
         </div>`).join("")}</div>`}`;
   zone.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  zone.querySelector("h2").focus({ preventScroll: true });   // le clavier et le lecteur d'écran suivent le détail
+  document.getElementById("fermer-detail").addEventListener("click", () => {
+    zone.hidden = true;
+    document.querySelector(`#liste-projets button[data-id="${id}"]`)?.focus();   // retour au bouton d'origine
+  });
 }
 
 // ---------- 3. Technologies : menu déroulant et graphique ----------
