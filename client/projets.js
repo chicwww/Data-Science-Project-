@@ -13,8 +13,19 @@ async function chargerProjets() {
   if (choixType.value) parametres.append("type", choixType.value);
   if (choixTechno.value) parametres.append("techno", choixTechno.value);
 
-  const projets = await chargerJSON(`/api/projets?${parametres}`);
   const liste = document.getElementById("liste-projets");
+  liste.setAttribute("aria-busy", "true");
+  liste.innerHTML = `<p class="secondaire">Chargement des projets…</p>`;
+  let projets;
+  try {
+    projets = await chargerJSON(`/api/projets?${parametres}`);
+  } catch (err) {
+    console.error(err);
+    afficherErreur(liste, "Impossible de charger les projets. Vérifiez que le serveur est lancé.");
+    return;
+  } finally {
+    liste.removeAttribute("aria-busy");
+  }
 
   if (projets.length === 0) {
     liste.innerHTML = `<p class="secondaire">Aucun projet ne correspond à ces filtres.</p>`;
