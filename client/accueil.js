@@ -32,7 +32,8 @@ async function chargerAccueil() {
   // 3. Outils : une étiquette par technologie utilisée dans au moins un projet
   document.getElementById("outils").innerHTML = technologies
     .filter(t => Number(t.nb_projets) > 0)          // nb_projets arrive en texte : on le convertit
-    .map(t => `<span class="etiquette">${esc(t.nom)}</span>`)
+    .map(t => `<a class="etiquette" href="projets.html?techno=${encodeURIComponent(t.nom)}"
+      title="Voir les projets qui utilisent ${esc(t.nom)}">${esc(t.nom)}</a>`)   // ouvre la page Projets déjà filtrée
     .join("");
 }
 

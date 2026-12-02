@@ -53,6 +53,8 @@ section { margin-bottom: 48px; }
 .filtre { background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
 .filtre.actif { background: var(--encre); color: #FFF; border-color: var(--encre); }
 .etiquette { display: inline-block; background: var(--carte); border: 1px solid var(--bord); border-radius: 6px; padding: 3px 10px; font-size: 14px; margin: 0 6px 6px 0; }
+a.etiquette { color: var(--encre); text-decoration: none; }
+a.etiquette:hover { border-color: var(--accent); color: var(--accent-fonce); }
 select { font: inherit; padding: 8px 12px; border: 1px solid var(--bord); border-radius: 8px; background: var(--carte); }
 label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 4px; }
 
