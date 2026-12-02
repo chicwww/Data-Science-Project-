@@ -192,7 +192,15 @@ async function chargerCouverture() {
       { label: "AC démontrés", data: demontres, backgroundColor: "#D93A22" },
       { label: "AC sans preuve", data: restants, backgroundColor: "#CBD2DB" }] },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: "y",
-      scales: { x: { stacked: true, title: { display: true, text: "Apprentissages critiques" } }, y: { stacked: true } } }
+      interaction: { mode: "index", axis: "y", intersect: false },
+      plugins: { tooltip: { callbacks: {
+        label: ctx => ` ${ctx.dataset.label} : ${ctx.parsed.x}`,
+        footer: items => {   // part des AC de la compétence déjà démontrés
+          const i = items[0].dataIndex;
+          const total = demontres[i] + restants[i];
+          return `Couverture : ${demontres[i]} sur ${total} AC (${total ? Math.round(demontres[i] / total * 100) : 0} %)`;
+        } } } },
+      scales: { x: { stacked: true, ticks: { stepSize: 1 }, title: { display: true, text: "Apprentissages critiques" } }, y: { stacked: true } } }
   });
 }
 
