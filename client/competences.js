@@ -5,6 +5,7 @@
 
 let chartPrincipal, chartPie;
 let labelsComp = [], heuresComp = [];
+let selection = null;   // compétence sélectionnée, gardée quand on change de type de graphique
 const couleurMap = {
   bar: ["#12161C", "#4A5361", "#8A94A3", "#CBD2DB"],   // couleurs de la maquette
   line: ["#12161C", "#4A5361", "#8A94A3", "#CBD2DB"]
@@ -79,7 +80,22 @@ async function highlightSelection(comp) {
     document.getElementById("description").innerText = "Erreur de connexion à la base.";
   }
 
-  // Effets graphiques
+  selection = comp;
+  surligner(comp);
+}
+
+// Effets graphiques : la compétence choisie passe en rouge dans les deux graphiques et le tableau
+function surligner(comp) {
+  const ds = chartPrincipal.data.datasets[0];
+  if (chartPrincipal.config.type === "line") {   // en points : le point choisi est rouge et plus gros
+    ds.pointBackgroundColor = labelsComp.map(c => c === comp ? "#D93A22" : "#8A94A3");
+    ds.pointRadius = labelsComp.map(c => c === comp ? 10 : 6);
+    chartPrincipal.update();
+    chartPie.data.datasets[0].backgroundColor = chartPie.data.labels.map(label => label===comp ? '#D93A22' : couleurMap.bar[labelsComp.indexOf(label)]);
+    chartPie.update();
+    document.querySelectorAll('#intitulesTable tbody tr').forEach(row => row.classList.toggle('selectionne', row.cells[0].innerText === comp));
+    return;
+  }
   chartPrincipal.data.datasets[0].backgroundColor = chartPrincipal.data.datasets[0].data.map((_,i)=> labelsComp[i]===comp ? '#D93A22': couleurMap.bar[i]);
   chartPrincipal.data.datasets[0].borderColor = chartPrincipal.data.datasets[0].data.map((_,i)=> labelsComp[i]===comp ? '#B8301B': 'white');
   chartPrincipal.data.datasets[0].borderWidth = chartPrincipal.data.datasets[0].data.map((_,i)=> labelsComp[i]===comp ? 5 : 2);
@@ -120,8 +136,7 @@ function switchChart(type){
     }
   });
 
-  chartPie.data.datasets[0].backgroundColor = couleurMap.bar;
-  chartPie.update();
+  if (selection) surligner(selection);   // la sélection reste visible après le changement de graphique
 }
 
 function setActive(id){
