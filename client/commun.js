@@ -48,3 +48,10 @@ function pastille(etat, prefixe = "") {
 function afficherErreur(zone, message = "Impossible de charger les données. Vérifiez que le serveur est lancé.") {
   zone.innerHTML = `<p class="erreur" role="alert">${esc(message)}</p>`;
 }
+
+// Réglages communs des graphiques : nombres au format français (1 200 et non 1,200) et police du site
+if (window.Chart) {
+  Chart.defaults.locale = "fr-FR";
+  Chart.defaults.font.family = '"Figtree", system-ui, sans-serif';
+  Chart.defaults.color = "#4A5361";
+}
