@@ -24,6 +24,11 @@ a { color: var(--accent-fonce); }
 .petit { font-size: 14px; }
 .erreur { color: var(--accent-fonce); font-weight: 600; }
 
+/* ---------- Lien d'évitement : visible seulement quand il reçoit le focus clavier ---------- */
+.evitement { position: absolute; left: 16px; top: -48px; background: var(--encre); color: #FFF; padding: 8px 14px; border-radius: 0 0 8px 8px; z-index: 10; }
+.evitement:focus { top: 0; }
+main:focus { outline: none; }
+
 /* ---------- En-tête et menu ---------- */
 .entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
   padding: 14px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--bord); background: var(--fond); }
