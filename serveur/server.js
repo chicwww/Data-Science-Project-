@@ -405,6 +405,11 @@ async function startServer() {
       }
     });
 
+    // Route API inconnue : réponse JSON 404 (au lieu de la page HTML d'Express), après toutes les routes
+    app.use("/api", (req, res) => {
+      res.status(404).json({ error: `Route inconnue : ${req.method} ${req.originalUrl}` });
+    });
+
     app.listen(PORT, () => {
       console.log(`🌐 Serveur en ligne sur http://localhost:${PORT}`);
     });
