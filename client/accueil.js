@@ -21,7 +21,9 @@ async function chargerAccueil() {
 
   // 2. Dernier projet : la route renvoie les projets du plus récent au plus ancien
   const dernier = projets[0];
-  document.getElementById("dernier-projet").innerHTML = `
+  if (!dernier) {
+    document.getElementById("dernier-projet").innerHTML = `<p class="secondaire">Aucun projet pour l'instant.</p>`;
+  } else document.getElementById("dernier-projet").innerHTML = `
     <p class="secondaire petit">Dernier projet · ${esc(dernier.type)} · ${esc(dernier.annee ?? "année à confirmer")}</p>
     <h2>${esc(dernier.titre)}</h2>
     <p class="secondaire">${esc(dernier.description)}</p>
@@ -34,4 +36,9 @@ async function chargerAccueil() {
     .join("");
 }
 
-chargerAccueil();
+chargerAccueil().catch(err => {
+  console.error(err);
+  // Le serveur ou la base ne répond pas : on remplace les messages « Chargement… »
+  afficherErreur(document.getElementById("chiffres"));
+  afficherErreur(document.getElementById("dernier-projet"));
+});
