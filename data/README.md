@@ -1,6 +1,8 @@
 # Données du portfolio
 
-Ce dossier contient les données qui alimenteront les pages et les visualisations du site. Elles seront ensuite chargées dans la base PostgreSQL décrite dans le schéma relationnel (`maquette/schema-relationnel.png`).
+Ce dossier contient les premiers brouillons des données du portfolio (novembre). Depuis la consigne du 24 novembre, le site ne lit plus de CSV : les données affichées viennent de la base PostgreSQL, remplie par `bdd/init_db.sql` et décrite par le schéma relationnel (`bdd/schema-relationnel.png`).
+
+Ces fichiers servent donc de trace du travail de préparation : en cas de différence avec la base, c'est `bdd/init_db.sql` qui fait foi.
 
 ## Fichiers
 
@@ -36,6 +38,13 @@ Le niveau de maîtrise n'est pas encore renseigné : il sera ajouté seulement u
 - Seuls des projets dont la publication est possible figurent ici. Les projets réalisés pour une entreprise ou sous accord de confidentialité ne sont pas ajoutés sans accord écrit.
 - Les années vides sont à compléter avant l'intégration dans la base.
 - Les données restent un brouillon : chaque ligne doit être relue avant d'être affichée sur le site.
+
+## Correspondance avec la base
+
+| Fichier | Tables de la base (schéma `portfolio`) |
+|---|---|
+| `projets.csv` | `projet`, `projet_technologie` |
+| `competences.csv` | `technologie` (le nombre de projets est calculé par la route `/api/technologies`) |
 
 ## Prochaines étapes
 
