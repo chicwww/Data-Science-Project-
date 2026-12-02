@@ -5,9 +5,11 @@
 
 const choixTechno = document.getElementById("filtre-techno");
 const choixType = document.getElementById("filtre-type");
+let graphiqueTechnos;   // gardé pour surligner la technologie filtrée
 
 // ---------- 1. Liste des projets (les filtres passent dans l'URL) ----------
 async function chargerProjets() {
+  surlignerTechno();
   // Paramètres de requête : /api/projets?type=...&techno=...
   const parametres = new URLSearchParams();
   if (choixType.value) parametres.append("type", choixType.value);
@@ -43,6 +45,15 @@ async function chargerProjets() {
     b.addEventListener("click", () => chargerDetail(b.dataset.id)));
 }
 
+// La barre de la technologie choisie dans le filtre passe en rouge, les autres en gris
+function surlignerTechno() {
+  if (!graphiqueTechnos) return;
+  const choisie = choixTechno.value;
+  graphiqueTechnos.data.datasets[0].backgroundColor = graphiqueTechnos.data.labels
+    .map(nom => !choisie || nom === choisie ? "#D93A22" : "#CBD2DB");
+  graphiqueTechnos.update();
+}
+
 // ---------- 2. Détail d'un projet : route /api/projet/:id ----------
 async function chargerDetail(id) {
   const p = await chargerJSON(`/api/projet/${id}`);
@@ -70,7 +81,7 @@ async function chargerTechnologies() {
 
   choixTechno.innerHTML += technos.map(t => `<option>${esc(t.nom)}</option>`).join("");
 
-  new Chart(document.getElementById("graphique-technos"), {
+  graphiqueTechnos = new Chart(document.getElementById("graphique-technos"), {
     type: "bar",
     data: {
       labels: technos.map(t => t.nom),
@@ -92,6 +103,7 @@ async function chargerTechnologies() {
       }
     }
   });
+  surlignerTechno();   // cas où un filtre est déjà choisi avant la fin du chargement
 }
 
 choixTechno.addEventListener("change", chargerProjets);
