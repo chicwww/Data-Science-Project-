@@ -14,6 +14,8 @@ async function chargerProjets() {
   const parametres = new URLSearchParams();
   if (choixType.value) parametres.append("type", choixType.value);
   if (choixTechno.value) parametres.append("techno", choixTechno.value);
+  // Les filtres sont aussi écrits dans l'adresse de la page : une vue filtrée peut être partagée
+  history.replaceState(null, "", parametres.toString() ? `?${parametres}` : location.pathname);
 
   const liste = document.getElementById("liste-projets");
   liste.setAttribute("aria-busy", "true");
@@ -80,6 +82,8 @@ async function chargerTechnologies() {
   const technos = (await chargerJSON("/api/technologies")).filter(t => Number(t.nb_projets) > 0);
 
   choixTechno.innerHTML += technos.map(t => `<option>${esc(t.nom)}</option>`).join("");
+  const technoDemandee = new URLSearchParams(location.search).get("techno");
+  if (technoDemandee && technos.some(t => t.nom === technoDemandee)) choixTechno.value = technoDemandee;
 
   graphiqueTechnos = new Chart(document.getElementById("graphique-technos"), {
     type: "bar",
@@ -114,5 +118,7 @@ document.getElementById("reinitialiser").addEventListener("click", () => {
   chargerProjets();
 });
 
-chargerTechnologies();
-chargerProjets();
+// Filtres lus dans l'adresse (ex. projets.html?techno=Python) : la liste attend le menu des technologies
+const typeDemande = new URLSearchParams(location.search).get("type");
+if (typeDemande && [...choixType.options].some(o => o.value === typeDemande)) choixType.value = typeDemande;
+chargerTechnologies().finally(chargerProjets);
