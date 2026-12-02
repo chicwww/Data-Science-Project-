@@ -115,5 +115,11 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; b
 
 @media (max-width: 600px) {
   .menu { gap: 6px 16px; font-size: 15px; }
+  .menu a.bouton { padding: 6px 14px; }                      /* bouton de contact moins haut sur téléphone */
   .graphique { height: 260px; }
+  .filtres > div { flex: 1 1 100%; }                          /* menus déroulants sur toute la largeur */
+  .filtres select, .filtres #reinitialiser { width: 100%; }
+  .pied { flex-direction: column; }
+  .pied a { margin: 0 20px 0 0; }
+  th, td { padding: 6px; }
 }
