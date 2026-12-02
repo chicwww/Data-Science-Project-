@@ -86,6 +86,13 @@ async function chargerHeuresParAnnee() {
     data: { labels: annees, datasets },
     options: {
       responsive: true, maintainAspectRatio: false,
+      interaction: { mode: "index" },                  // l'info-bulle montre les 4 compétences de l'année survolée
+      plugins: {
+        tooltip: { callbacks: {
+          label: ctx => `${ctx.dataset.label} : ${ctx.parsed.y} h`,
+          footer: items => `Total de l'année : ${items.reduce((somme, it) => somme + it.parsed.y, 0)} h`
+        } }
+      },
       scales: { x: { stacked: true }, y: { stacked: true, title: { display: true, text: "Heures" } } }
     }
   });
