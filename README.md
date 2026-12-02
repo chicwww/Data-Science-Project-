@@ -64,6 +64,15 @@ Prérequis : Docker Desktop et Node.js (version 20.6 ou plus récente).
    ```
 4. Ouvrir l'onglet **Ports**, puis le port 3000 (« Site du portfolio ») : le site s'affiche dans le navigateur.
 
+### Tests de l'API
+
+Le serveur étant lancé (`npm start`), dans un second terminal :
+```
+cd serveur
+npm test
+```
+Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 et la résistance du filtre à une tentative d'injection SQL.
+
 Pour arrêter la base : `docker compose down` (les données sont conservées dans un volume Docker).
 
 À chaque démarrage, le serveur recrée les tables à partir de `bdd/init_db.sql` : les données à garder doivent donc être écrites dans ce fichier.

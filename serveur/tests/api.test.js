@@ -1,0 +1,58 @@
+// Tests des routes de l'API, à lancer pendant que le serveur tourne :
+//   terminal 1 : npm start      terminal 2 : npm test
+// Ils utilisent le module de test intégré à Node.js (aucune dépendance à installer).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const BASE = process.env.API_URL || "http://localhost:3000";
+
+async function get(route) {
+  const res = await fetch(BASE + route);
+  return { statut: res.status, corps: await res.json() };
+}
+
+test("les quatre compétences du BUT sont renvoyées", async () => {
+  const { statut, corps } = await get("/api/competences");
+  assert.equal(statut, 200);
+  assert.deepEqual(corps.map(c => c.id_competence), ["C1", "C2", "C3", "C4"]);
+});
+
+test("le filtre par technologie ne garde que les projets qui l'utilisent", async () => {
+  const { statut, corps } = await get("/api/projets?techno=Python");
+  assert.equal(statut, 200);
+  assert.ok(corps.length > 0);
+  for (const p of corps) assert.match(p.technologies, /Python/);
+});
+
+test("un type de projet inconnu est refusé (400)", async () => {
+  const { statut } = await get("/api/projets?type=Inconnu");
+  assert.equal(statut, 400);
+});
+
+test("un identifiant de projet non numérique est refusé (400)", async () => {
+  const { statut } = await get("/api/projet/abc");
+  assert.equal(statut, 400);
+});
+
+test("une compétence inexistante renvoie 404", async () => {
+  const { statut } = await get("/api/competence/C9");
+  assert.equal(statut, 404);
+});
+
+test("une tentative d'injection SQL ne renvoie aucun projet", async () => {
+  const { statut, corps } = await get("/api/projets?techno=" + encodeURIComponent("' OR 1=1 --"));
+  assert.equal(statut, 200);
+  assert.equal(corps.length, 0);
+});
+
+test("une route inconnue renvoie une erreur JSON 404", async () => {
+  const { statut, corps } = await get("/api/nexiste-pas");
+  assert.equal(statut, 404);
+  assert.ok(corps.error);
+});
+
+test("la route de santé confirme que la base répond", async () => {
+  const { statut, corps } = await get("/api/sante");
+  assert.equal(statut, 200);
+  assert.equal(corps.base, "ok");
+});
