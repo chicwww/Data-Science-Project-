@@ -593,7 +593,7 @@ ORDER BY s.id_annee, a.id_competence;
 
 -- ############################################################################
 --  2. MON PARCOURS
---  Sources : mon profil LinkedIn, mes certificats, data/projets.csv
+--  Sources : mon profil LinkedIn, mes certificats, mes fiches portfolio
 -- ############################################################################
 SET search_path = portfolio, referentiel;
 
@@ -898,6 +898,21 @@ INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certifi
 ('Bibliothèques Python du collecteur',
  'Le collecteur s''appuie sur des briques existantes : requests, BeautifulSoup, python-dateutil, json.',
  'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Test d''hypothèse du tableau de bord tennis',
+ 'Partie 2 : test d''hypothèse avec vérification préalable de la normalité (Shapiro-Wilk), calcul de la p-value et interprétation. Le choix d''un test de Student plutôt qu''un test Z est argumenté : échantillon de moins de 30 joueuses et écart-type de la population inconnu.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Choix de BeautifulSoup plutôt que Selenium',
+ 'Partie 1 : BeautifulSoup est retenu pour les sites statiques parce qu''il est plus rapide que Selenium, et l''extraction combine plusieurs motifs de dates plutôt qu''un seul.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('README multi-niveaux et tableau de bord pédagogique',
+ 'Partie 1 : README pour les utilisateurs, les développeurs et les administrateurs, et rapports HTML interactifs. Partie 2 : tableau de bord à 7 vues avec l''explication des formules.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Architecture modulaire extraction / calendrier',
+ 'Le module d''extraction (backend) et le calendrier (frontend) sont séparés et communiquent par un fichier JSON, parce que les conférences et les délais ne se mettent pas à jour au même rythme.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
+('Quatre formats de sortie et FullCalendar',
+ 'Un seul traitement produit quatre sorties (JSON, HTML, ICS, index) ; le JSON alimente directement le calendrier FullCalendar et les fichiers ICS s''importent dans un agenda.',
+ 'SAE3.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Collecte automatisée de données web (SAÉ 3.01)'), NULL, NULL),
 ('Section « Fichier Excel » du README',
  'Le README décrit chaque feuille du fichier source et ses colonnes : c''est le contrat de données entre le fichier et l''application.',
  'SAE4.VCOD.01', (SELECT id_projet FROM projet WHERE titre = 'Tableau de bord du restaurant universitaire (SAÉ 4.01)'), NULL, NULL),
@@ -979,6 +994,12 @@ FROM (VALUES
     ('Classe DatePatternMatcher : formats de dates hétérogènes', 'AC21.03'),
     ('Section « Dépannage » du README', 'AC21.04'),
     ('Bibliothèques Python du collecteur', 'AC21.05'),
+    ('Test d''hypothèse du tableau de bord tennis', 'AC22.05'),
+    ('Test d''hypothèse du tableau de bord tennis', 'AC23.02'),
+    ('Choix de BeautifulSoup plutôt que Selenium', 'AC23.02'),
+    ('README multi-niveaux et tableau de bord pédagogique', 'AC23.01'),
+    ('Architecture modulaire extraction / calendrier', 'AC24.01VCOD'),
+    ('Quatre formats de sortie et FullCalendar', 'AC24.02VCOD'),
     ('Section « Fichier Excel » du README', 'AC21.01'),
     ('Fonction load_all_excel() : une seule source', 'AC21.02'),
     ('Fonction build_orders() : feuilles hétérogènes', 'AC21.03'),
@@ -1014,6 +1035,11 @@ FROM (VALUES
     ('Classe DatePatternMatcher : formats de dates hétérogènes', 1, 's301_date_pattern_matcher.png', NULL),
     ('Section « Dépannage » du README', 1, 's301_readme_depannage.png', NULL),
     ('Bibliothèques Python du collecteur', 1, 's301_imports.png', NULL),
+    ('Test d''hypothèse du tableau de bord tennis', 1, 's301_test_hypothese.png', NULL),
+    ('README multi-niveaux et tableau de bord pédagogique', 1, 's301_rapport_conferences.png', 'Rapport HTML des conférences extraites'),
+    ('README multi-niveaux et tableau de bord pédagogique', 2, 's301_dashboard_wta.png', 'Menu du tableau de bord WTA'),
+    ('Architecture modulaire extraction / calendrier', 1, 's301_architecture.png', NULL),
+    ('Quatre formats de sortie et FullCalendar', 1, 's301_formats_sortie.png', NULL),
     ('Section « Fichier Excel » du README', 1, 's401_readme_fichier_excel.png', NULL),
     ('Fonction load_all_excel() : une seule source', 1, 's401_load_all_excel.png', NULL),
     ('Fonction build_orders() : feuilles hétérogènes', 1, 's401_build_orders.png', NULL),
