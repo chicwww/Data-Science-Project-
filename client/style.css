@@ -85,6 +85,8 @@ table { border-collapse: collapse; width: 100%; background: var(--carte); }
 th, td { text-align: left; border-bottom: 1px solid var(--bord); padding: 8px 10px; vertical-align: top; }
 th { background: var(--encre); color: #FFF; }
 tbody tr { cursor: pointer; }
+tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+caption { text-align: left; padding: 0 0 8px; background: var(--fond); }
 
 /* ---------- Cartes dépliables (certificats et distinctions) ---------- */
 details.depliable { align-self: start; }

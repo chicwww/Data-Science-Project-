@@ -29,6 +29,11 @@ async function loadData() {
     const row = document.createElement("tr");
     row.innerHTML = `<td>${esc(d.id_competence)}</td><td>${esc(d.intitule)}</td><td>${Number(d.total_heures)} h</td>`;
     row.addEventListener("click", ()=> highlightSelection(d.id_competence));
+    // Navigation au clavier : Tab pour atteindre la ligne, Entrée ou Espace pour la sélectionner
+    row.tabIndex = 0;
+    row.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); highlightSelection(d.id_competence); }
+    });
     tbody.appendChild(row);
   });
 
@@ -93,7 +98,7 @@ function surligner(comp) {
     chartPrincipal.update();
     chartPie.data.datasets[0].backgroundColor = chartPie.data.labels.map(label => label===comp ? '#D93A22' : couleurMap.bar[labelsComp.indexOf(label)]);
     chartPie.update();
-    document.querySelectorAll('#intitulesTable tbody tr').forEach(row => row.classList.toggle('selectionne', row.cells[0].innerText === comp));
+    document.querySelectorAll('#intitulesTable tbody tr').forEach(row => { row.classList.toggle('selectionne', row.cells[0].innerText === comp); row.setAttribute('aria-current', row.cells[0].innerText === comp); });
     return;
   }
   chartPrincipal.data.datasets[0].backgroundColor = chartPrincipal.data.datasets[0].data.map((_,i)=> labelsComp[i]===comp ? '#D93A22': couleurMap.bar[i]);
@@ -104,7 +109,7 @@ function surligner(comp) {
   chartPie.data.datasets[0].backgroundColor = chartPie.data.labels.map(label => label===comp ? '#D93A22' : couleurMap.bar[labelsComp.indexOf(label)]);
   chartPie.update();
 
-  document.querySelectorAll('#intitulesTable tbody tr').forEach(row => row.classList.toggle('selectionne', row.cells[0].innerText === comp));
+  document.querySelectorAll('#intitulesTable tbody tr').forEach(row => { row.classList.toggle('selectionne', row.cells[0].innerText === comp); row.setAttribute('aria-current', row.cells[0].innerText === comp); });
 }
 
 function switchChart(type){
