@@ -56,3 +56,27 @@ test("la route de santé confirme que la base répond", async () => {
   assert.equal(statut, 200);
   assert.equal(corps.base, "ok");
 });
+
+// Chaque fichier cité dans la base (captures des preuves, certificats, publications)
+// doit exister dans client/preuves/ : sinon la page afficherait une image cassée.
+async function fichiersCites() {
+  const preuves = (await get("/api/preuves")).corps;
+  const certificats = (await get("/api/certificats")).corps;
+  const publications = (await get("/api/publications")).corps;
+  const noms = [
+    ...preuves.flatMap(p => p.images.map(im => im.fichier)),
+    ...[...certificats, ...publications].flatMap(x => [x.fichier, x.document])
+  ];
+  return noms.filter(Boolean);   // on enlève les valeurs vides (certificat sans image)
+}
+
+test("chaque image ou PDF cité dans la base est bien servi par le site", async () => {
+  const noms = await fichiersCites();
+  assert.ok(noms.length > 0);
+  const manquants = [];
+  for (const nom of noms) {
+    const res = await fetch(`${BASE}/preuves/${encodeURIComponent(nom)}`, { method: "HEAD" });
+    if (res.status !== 200) manquants.push(nom);
+  }
+  assert.deepEqual(manquants, [], "fichiers absents de client/preuves/");
+});
