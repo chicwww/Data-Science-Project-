@@ -150,6 +150,12 @@ La maquette précède l'architecture. L'architecture précède la partie serveur
 - Le déroulement du TD4 et des séances de projet du 24 et du 30 novembre reste à confirmer
 - L'interrogation du 11 décembre est dans neuf jours, la préparation reste en cours
 
+### Point du 3 décembre
+- Ajout de la SAÉ 3.02 (entrepôt de données des subventions publiques) avec ses 7 preuves : captures dans `client/preuves/` (préfixe `s302_`) et lignes dans `bdd/init_db.sql`, rattachées aux AC21.01 à AC21.05 et AC23.03 à AC23.04 ; schéma relationnel mis à jour
+- Aucune séance encadrée n'est prévue aujourd'hui : la prochaine échéance est l'interrogation du 11 décembre, dans huit jours, la préparation reste en cours
+- Le déroulement du TD4 et des séances de projet du 24 novembre, du 30 novembre et du 2 décembre reste à confirmer : ils ne sont pas marqués terminés
+- Reste à faire : rattacher les autres preuves réelles des fiches portfolio, compléter les certificats sans date et relire `data/projets.csv`
+
 ### TD2, 23 novembre
 - Cours sur l'architecture client-serveur : rôle du client, du serveur et du SGBD, protocole HTTP, méthodes et CRUD, codes de statut, routes et paramètres, format JSON, injection SQL et validation des données
 - Comparaison de Laragon et Docker
