@@ -1,5 +1,7 @@
 # Portfolio de visualisation de données
 
+[![Tests de l'API](https://github.com/chicwww/Data-Science-Project-/actions/workflows/tests.yml/badge.svg)](https://github.com/chicwww/Data-Science-Project-/actions/workflows/tests.yml)
+
 Projet réalisé à l'issue du module Programmation Web pour la visualisation (BUT Sciences des Données, parcours VCOD, IUT de Besançon-Vesoul, antenne de Dôle).
 
 ## Auteure
@@ -71,7 +73,9 @@ Le serveur étant lancé (`npm start`), dans un second terminal :
 cd serveur
 npm test
 ```
-Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 et la résistance du filtre à une tentative d'injection SQL.
+Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404, la résistance du filtre à une tentative d'injection SQL, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
+
+Les mêmes tests sont lancés automatiquement par GitHub Actions à chaque envoi sur `main` et à chaque pull request (`.github/workflows/tests.yml`) : une base PostgreSQL 16 jetable est créée, le serveur est démarré, puis `npm test` est exécuté. Le résultat est visible dans l'onglet **Actions** du dépôt et sur le badge en haut de cette page.
 
 Pour arrêter la base : `docker compose down` (les données sont conservées dans un volume Docker).
 
@@ -117,6 +121,7 @@ Les images (`/preuves/<fichier>`) et les pages sont servies par la route statiqu
 - `serveur/` : le serveur Express (`server.js`) et la liste de ses dépendances (`package.json`)
 - `bdd/` : le script SQL qui crée et remplit la base (`init_db.sql`) et son diagramme (`schema-relationnel.png`). Deux schémas PostgreSQL : `referentiel` (programme national du BUT SD, parcours VCOD : compétences, composantes essentielles, niveaux, apprentissages critiques, SAÉ) et `portfolio` (formations, expériences, projets, technologies, certificats, publications, langues, preuves)
 - `docker-compose.yml` : la base PostgreSQL lancée dans un conteneur Docker
+- `.github/workflows/` : tests de l'API lancés automatiquement par GitHub Actions
 - `.devcontainer/` : configuration du Codespace GitHub (Node.js, Docker et lancement automatique de la base)
 - `.gitignore` : fichiers exclus de Git (`node_modules/` et `.env`, qui contient le mot de passe de la base)
 - `README.md` : présentation du projet
