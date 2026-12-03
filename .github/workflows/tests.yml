@@ -1,0 +1,51 @@
+# Tests de l'API lancés par GitHub à chaque envoi sur main et à chaque pull request.
+# Ils rejouent ce que l'on fait à la main : base PostgreSQL, npm start, puis npm test.
+name: Tests de l'API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      bdd:
+        image: postgres:16                  # même version que docker-compose.yml
+        env:
+          POSTGRES_DB: butsd
+          POSTGRES_HOST_AUTH_METHOD: trust  # base jetable du test : aucun mot de passe stocké dans le dépôt
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Installer les dépendances du serveur
+        working-directory: serveur
+        run: npm install
+      - name: Créer le fichier .env (mot de passe aléatoire, jamais versionné)
+        run: echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)" > .env
+      - name: Lancer le serveur et attendre qu'il réponde
+        working-directory: serveur
+        run: |
+          npm start > serveur.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/sante && exit 0
+            sleep 1
+          done
+          cat serveur.log
+          exit 1
+      - name: Lancer les tests
+        working-directory: serveur
+        run: npm test
+      - name: Afficher le journal du serveur en cas d'échec
+        if: failure()
+        run: cat serveur/serveur.log
