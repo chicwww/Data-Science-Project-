@@ -1053,7 +1053,28 @@ INSERT INTO preuve (titre, texte, code_sae, id_projet, id_experience, id_certifi
  'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
 ('Correction du libellé « Non-boursiers »',
  'Un groupe étiqueté « Non-boursiers » contenait environ 35 % de boursiers, soit la moyenne nationale : le libellé dépend désormais du taux réel et une ligne de référence à 35 % est ajoutée.',
- 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL);
+ 'SAE4.02', (SELECT id_projet FROM projet WHERE titre = 'Analyse multivariée de candidatures (SAÉ 4.02)'), NULL, NULL),
+('Détection d''anomalies multivariée',
+ 'Un modèle IsolationForest synthétise 8 variables par prestataire (scores partiels, ancienneté, volume de missions) pour repérer les profils atypiques, sans étiquettes disponibles.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Robustesse du score de fiabilité par simulation Monte Carlo',
+ '10 000 simulations avec des poids perturbés de ±20 % : le classement des prestataires reste stable (corrélation de Spearman de 0,9748), donc la pondération est conservée.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Choix du paramètre de contamination',
+ 'Le taux de contamination de 0,05 est documenté avec son effet sur les faux positifs et testé sur 5 profils synthétiques injectés.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Suite de 132 tests automatisés',
+ 'Tests pytest, Jest et Playwright exécutés en intégration continue avec GitHub Actions : aucune fusion sur la branche principale si un test échoue.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Choix des outils selon les contraintes',
+ 'Next.js, Django Ninja, scikit-learn, Dash et Plotly, Keycloak : chaque brique est choisie pour une contrainte du projet, par exemple Dash parce que Power BI ne pouvait pas se connecter à la base hébergée.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Tableau de bord à 4 onglets',
+ 'Disparités territoriales, santé de la plateforme, qualité et revenus, actions de recrutement : chaque onglet répond à une question de décision pour un public précis.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL),
+('Automatisation des tâches de la plateforme',
+ 'Intégration continue et tâches asynchrones (validation des missions à J+1, notifications, expiration des badges) : le système reste fiable sans intervention de l''équipe.',
+ 'STAGE.S4', NULL, (SELECT id_experience FROM experience WHERE structure = 'Serviciale'), NULL);
 
 -- (titre de la preuve, AC démontré) : le déclencheur vérifie chaque ligne
 INSERT INTO preuve_ac (id_preuve, code_ac)
@@ -1112,7 +1133,15 @@ FROM (VALUES
     ('Contexte du commanditaire et biais territorial', 'AC23.01'),
     ('Courbe du coude et tableau d''inertie', 'AC23.02'),
     ('Associations du V de Cramer commentées', 'AC23.03'),
-    ('Correction du libellé « Non-boursiers »', 'AC23.04')
+    ('Correction du libellé « Non-boursiers »', 'AC23.04'),
+    ('Détection d''anomalies multivariée', 'AC22.03'),
+    ('Robustesse du score de fiabilité par simulation Monte Carlo', 'AC22.04'),
+    ('Choix du paramètre de contamination', 'AC22.05'),
+    ('Suite de 132 tests automatisés', 'AC21.04'),
+    ('Choix des outils selon les contraintes', 'AC21.05'),
+    ('Choix des outils selon les contraintes', 'AC24.03VCOD'),
+    ('Tableau de bord à 4 onglets', 'AC23.03'),
+    ('Automatisation des tâches de la plateforme', 'AC24.02VCOD')
 ) AS v(titre, code_ac)
 JOIN preuve p ON p.titre = v.titre;
 

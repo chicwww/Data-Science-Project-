@@ -172,7 +172,7 @@ La maquette précède l'architecture. L'architecture précède la partie serveur
 - Refonte de la base sur le programme national du BUT SD : schéma `referentiel` (compétences, composantes essentielles, niveaux, 54 AC, 30 SAÉ, stages et portfolios) et schéma `portfolio` ; une preuve peut démontrer plusieurs AC et se rattache à une SAÉ au plus ; règles de cohérence vérifiées par la base
 - Corrections : les matières de BUT1 rattachées à C4 passent en C1 (C4 commence en 2e année) ; stage Serviciale rattaché au stage officiel du S4, portfolio rattaché au portfolio du S5
 - Ajout de la publication « Entre Raças e Papéis » (Caminhos da Leitura, Ethale Publishing, 2024) avec un extrait en annexe, et de la distinction BSGCT 2026 avec sa date ; maquette mise à jour avec le nouveau schéma de la base, pages HTML de la maquette remplacées par leurs images
-- Tables `preuve_image` (captures d'écran des preuves) et `evaluation_ac` (auto-évaluation et visa du tuteur) ; les preuves de test sont retirées, les preuves réelles de mes fiches portfolio sont ajoutées petit à petit, une SAÉ à la fois
+- Preuves réelles tirées de mes fiches portfolio : 60 preuves (SAÉ 3.01 à 4.02 et stage) qui couvrent tous les AC du niveau 2 de C1, C2, C3 et du niveau 1 de C4 ; 5 projets de SAÉ ajoutés ; captures d'écran rangées dans une table `preuve_image` ; auto-évaluation et visa du tuteur par AC dans une table `evaluation_ac`, affichés sur la page Compétences
 
 ### À faire ensuite
 - TD3, exercice 1 : schéma relationnel reliant toutes les tables, avec une table des preuves (image et/ou texte), à faire valider par l'enseignante
