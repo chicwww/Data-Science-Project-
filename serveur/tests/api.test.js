@@ -64,6 +64,21 @@ test("une compétence inexistante renvoie 404", async () => {
   assert.equal(statut, 404);
 });
 
+test("les preuves d'une compétence inexistante renvoient 404, pas une liste vide", async () => {
+  const { statut, corps } = await get("/api/competence/C9/preuves");
+  assert.equal(statut, 404);
+  assert.ok(corps.error);
+});
+
+test("les preuves de C1 ne citent que des apprentissages critiques de C1", async () => {
+  const c1 = (await get("/api/competence/C1")).corps;
+  const acsDeC1 = new Set(c1.niveaux.flatMap(n => n.acs.map(ac => ac.code_ac)));
+  const { statut, corps } = await get("/api/competence/C1/preuves");
+  assert.equal(statut, 200);
+  assert.ok(corps.length > 0);
+  for (const p of corps) assert.ok(acsDeC1.has(p.code_ac), `${p.code_ac} n'appartient pas à C1`);
+});
+
 test("une tentative d'injection SQL ne renvoie aucun projet", async () => {
   const { statut, corps } = await get("/api/projets?techno=" + encodeURIComponent("' OR 1=1 --"));
   assert.equal(statut, 200);

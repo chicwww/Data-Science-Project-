@@ -345,6 +345,12 @@ async function startServer() {
     app.get("/api/competence/:id/preuves", async (req, res) => {
       const { id } = req.params;
       try {
+        // Même règle que /api/competence/:id : une compétence absente du référentiel donne 404,
+        // pour ne pas confondre « compétence inconnue » et « compétence sans preuve » (liste vide).
+        const existe = await pool.query("SELECT 1 FROM competence WHERE id_competence = $1;", [id]);
+        if (existe.rows.length === 0) {
+          return res.status(404).json({ error: "Compétence non trouvée" });
+        }
         const query = `
           SELECT pd.id_preuve, pd.titre, pd.texte, pd.images, pd.code_sae, pd.source,
                  ac.code_ac, ac.intitule AS intitule_ac
