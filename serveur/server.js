@@ -71,6 +71,14 @@ const TABLES_AUTORISEES = [
   "formation", "experience", "projet", "publication", "technologie", "projet_technologie", "certificat", "langue",
   "preuve", "preuve_ac", "preuve_image", "evaluation_ac", "preuve_detail", "couverture_ac"];
 
+// Un identifiant de la base est un entier SERIAL : de 1 à 2 147 483 647 (limite du type integer).
+// isNaN(Number(id)) laissait passer "1.5", "1e3" ou "99999999999", que PostgreSQL refusait
+// ensuite avec une erreur 500 : ce sont des requêtes mal formées, donc une erreur 400.
+const ID_MAX = 2147483647;
+function identifiantValide(id) {
+  return /^[0-9]{1,10}$/.test(id) && Number(id) >= 1 && Number(id) <= ID_MAX;
+}
+
 async function afficherTable(pool, nomTable) {
   // Un nom de table ne peut pas passer par $1 : on n'accepte que les tables de la liste (anti-injection SQL)
   if (!TABLES_AUTORISEES.includes(nomTable)) {
@@ -219,7 +227,7 @@ async function startServer() {
     // Un projet, avec ses technologies et ses preuves
     app.get("/api/projet/:id", async (req, res) => {
       const { id } = req.params;
-      if (isNaN(Number(id))) {
+      if (!identifiantValide(id)) {
         return res.status(400).json({ error: "Identifiant de projet invalide" });
       }
       try {
@@ -368,7 +376,7 @@ async function startServer() {
     // Une preuve selon son identifiant
     app.get("/api/preuve/:id", async (req, res) => {
       const { id } = req.params;
-      if (isNaN(Number(id))) {
+      if (!identifiantValide(id)) {
         return res.status(400).json({ error: "Identifiant de preuve invalide" });
       }
       try {

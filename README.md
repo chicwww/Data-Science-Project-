@@ -73,7 +73,7 @@ Le serveur étant lancé (`npm start`), dans un second terminal :
 cd serveur
 npm test
 ```
-Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404, la résistance du filtre à une tentative d'injection SQL, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
+Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 (un identifiant mal formé comme `1.5` ou `99999999999` est refusé avec 400 au lieu de provoquer une erreur 500 de la base), la résistance du filtre à une tentative d'injection SQL, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
 
 Les mêmes tests sont lancés automatiquement par GitHub Actions à chaque envoi sur `main` et à chaque pull request (`.github/workflows/tests.yml`) : une base PostgreSQL 16 jetable est créée, le serveur est démarré, puis `npm test` est exécuté. Le résultat est visible dans l'onglet **Actions** du dépôt et sur le badge en haut de cette page.
 

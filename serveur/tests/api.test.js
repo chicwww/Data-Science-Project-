@@ -34,6 +34,31 @@ test("un identifiant de projet non numérique est refusé (400)", async () => {
   assert.equal(statut, 400);
 });
 
+// Identifiants mal formés : avant la correction, PostgreSQL les refusait et l'API renvoyait 500.
+const IDS_MAL_FORMES = ["1.5", "1e3", "99999999999", "0", "-1", " "];
+
+test("un identifiant de preuve mal formé est refusé (400), jamais une erreur 500", async () => {
+  for (const id of IDS_MAL_FORMES) {
+    const { statut } = await get("/api/preuve/" + encodeURIComponent(id));
+    assert.equal(statut, 400, `identifiant « ${id} »`);
+  }
+});
+
+test("un identifiant de projet mal formé est refusé (400), jamais une erreur 500", async () => {
+  for (const id of IDS_MAL_FORMES) {
+    const { statut } = await get("/api/projet/" + encodeURIComponent(id));
+    assert.equal(statut, 400, `identifiant « ${id} »`);
+  }
+});
+
+test("une preuve valide mais absente renvoie 404, une preuve existante 200", async () => {
+  assert.equal((await get("/api/preuve/2147483647")).statut, 404);
+  const premiere = (await get("/api/preuves")).corps[0];
+  const { statut, corps } = await get("/api/preuve/" + premiere.id_preuve);
+  assert.equal(statut, 200);
+  assert.equal(corps.id_preuve, premiere.id_preuve);
+});
+
 test("une compétence inexistante renvoie 404", async () => {
   const { statut } = await get("/api/competence/C9");
   assert.equal(statut, 404);
