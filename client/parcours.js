@@ -34,15 +34,15 @@ function afficherFrise(categorie) {
 
   // Un clic sur une étape affiche son détail
   document.querySelectorAll("#frise li").forEach(li => {
-    li.addEventListener("click", () => afficherDetail(Number(li.dataset.index)));
+    li.addEventListener("click", () => afficherDetail(Number(li.dataset.index), true));
     li.addEventListener("keydown", ev => {      // au clavier : Entrée ou Espace
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); afficherDetail(Number(li.dataset.index)); }
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); afficherDetail(Number(li.dataset.index), true); }
     });
   });
   if (visibles.length > 0) afficherDetail(etapes.indexOf(visibles[0]));
 }
 
-function afficherDetail(index) {
+function afficherDetail(index, defiler = false) {
   const e = etapes[index];
   document.querySelectorAll("#frise li").forEach(li => {
     li.classList.toggle("actif", Number(li.dataset.index) === index);
@@ -53,6 +53,13 @@ function afficherDetail(index) {
     <h2>${esc(e.titre)}</h2>
     <p><strong>${esc(e.lieu)}</strong></p>
     <p class="secondaire">${esc(e.texte)}</p>`;
+
+  // Sur téléphone, le détail est sous la frise, hors de l'écran : on le fait apparaître après un choix
+  const zone = document.getElementById("detail");
+  if (defiler && zone.getBoundingClientRect().top > window.innerHeight) {
+    const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    zone.scrollIntoView({ behavior: sansAnimation ? "auto" : "smooth", block: "nearest" });
+  }
 }
 
 // Boutons de filtre Tout / Formation / Expérience
