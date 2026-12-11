@@ -31,11 +31,12 @@ async function chargerAccueil() {
     <a href="projets.html">Voir tous les projets</a>`;
 
   // 3. Outils : une étiquette par technologie utilisée dans au moins un projet
-  document.getElementById("outils").innerHTML = technologies
-    .filter(t => Number(t.nb_projets) > 0)          // nb_projets arrive en texte : on le convertit
-    .map(t => `<a class="etiquette" href="projets.html?techno=${encodeURIComponent(t.nom)}"
-      title="Voir les projets qui utilisent ${esc(t.nom)}">${esc(t.nom)}</a>`)   // ouvre la page Projets déjà filtrée
-    .join("");
+  const utilisees = technologies.filter(t => Number(t.nb_projets) > 0);   // nb_projets arrive en texte : on le convertit
+  document.getElementById("outils").innerHTML = utilisees.length === 0
+    ? `<p class="secondaire">Aucune technologie pour l'instant.</p>`
+    : utilisees.map(t => `<a class="etiquette" href="projets.html?techno=${encodeURIComponent(t.nom)}"
+        title="Voir les projets qui utilisent ${esc(t.nom)}">${esc(t.nom)}</a>`)   // ouvre la page Projets déjà filtrée
+      .join("");
 }
 
 chargerAccueil().catch(err => {
@@ -43,4 +44,5 @@ chargerAccueil().catch(err => {
   // Le serveur ou la base ne répond pas : on remplace les messages « Chargement… »
   afficherErreur(document.getElementById("chiffres"));
   afficherErreur(document.getElementById("dernier-projet"));
+  afficherErreur(document.getElementById("outils"));   // sinon la zone restait vide, sans explication
 });
