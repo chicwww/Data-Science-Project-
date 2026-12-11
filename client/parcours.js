@@ -81,7 +81,9 @@ async function chargerHeuresParAnnee() {
     backgroundColor: couleurs[i]
   }));
 
-  new Chart(document.getElementById("graphique-annees"), {
+  const canvas = document.getElementById("graphique-annees");
+  if (!graphiquePossible(canvas)) return;
+  new Chart(canvas, {
     type: "bar",
     data: { labels: annees, datasets },
     options: {

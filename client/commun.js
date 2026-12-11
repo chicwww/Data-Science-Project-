@@ -49,6 +49,14 @@ function afficherErreur(zone, message = "Impossible de charger les données. Vé
   zone.innerHTML = `<p class="erreur" role="alert">${esc(message)}</p>`;
 }
 
+// Chart.js vient d'un CDN : sans connexion Internet, il n'est pas chargé.
+// On l'écrit à la place du graphique au lieu de laisser une erreur bloquer le reste de la page.
+function graphiquePossible(canvas) {
+  if (window.Chart) return true;
+  afficherErreur(canvas.parentElement, "Graphique indisponible : la bibliothèque Chart.js n'a pas pu être chargée (connexion Internet ?).");
+  return false;
+}
+
 // Réglages communs des graphiques : nombres au format français (1 200 et non 1,200) et police du site
 if (window.Chart) {
   Chart.defaults.locale = "fr-FR";

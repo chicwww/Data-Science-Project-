@@ -131,7 +131,7 @@ Les images (`/preuves/<fichier>`) et les pages sont servies par la route statiqu
 
 ## Difficultés et limites connues
 
-- Chart.js est chargé depuis un CDN (`cdn.jsdelivr.net`) : sans connexion Internet, les pages s'affichent mais sans graphiques. La version est fixée (`chart.js@4.5.1`) pour qu'une nouvelle version publiée sur le CDN ne change pas le comportement des graphiques sans que je le sache.
+- Chart.js est chargé depuis un CDN (`cdn.jsdelivr.net`) : sans connexion Internet, les pages s'affichent sans graphiques, avec un message à la place de chacun ; le tableau des compétences, la description et les filtres restent utilisables. La version est fixée (`chart.js@4.5.1`) pour qu'une nouvelle version publiée sur le CDN ne change pas le comportement des graphiques sans que je le sache.
 - À chaque démarrage, le serveur recrée les tables à partir de `bdd/init_db.sql` : une donnée ajoutée directement dans la base est perdue au redémarrage.
 - Le serveur doit être lancé depuis le dossier `serveur/` (`npm start`), car les chemins vers `client/`, `bdd/` et `.env` sont relatifs à ce dossier.
 - Les graphiques sont des images pour les lecteurs d'écran : chacun a une description, et les valeurs des compétences sont reprises dans un tableau.

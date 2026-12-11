@@ -92,7 +92,9 @@ async function chargerTechnologies() {
   const technoDemandee = new URLSearchParams(location.search).get("techno");
   if (technoDemandee && technos.some(t => t.nom === technoDemandee)) choixTechno.value = technoDemandee;
 
-  graphiqueTechnos = new Chart(document.getElementById("graphique-technos"), {
+  const canvas = document.getElementById("graphique-technos");
+  if (!graphiquePossible(canvas)) return;   // le menu des technologies reste utilisable
+  graphiqueTechnos = new Chart(canvas, {
     type: "bar",
     data: {
       labels: technos.map(t => t.nom),

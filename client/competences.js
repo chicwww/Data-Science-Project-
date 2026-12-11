@@ -37,6 +37,11 @@ async function loadData() {
     tbody.appendChild(row);
   });
 
+  // Sans Chart.js, le tableau et la description restent utilisables
+  const okPrincipal = graphiquePossible(document.getElementById("chartPrincipal"));
+  const okCamembert = graphiquePossible(document.getElementById("chartCamembert"));
+  if (!okPrincipal || !okCamembert) return;
+
   // Graphique principal
   const ctxMain = document.getElementById("chartPrincipal").getContext("2d");
   chartPrincipal = new Chart(ctxMain, {
@@ -95,6 +100,8 @@ async function highlightSelection(comp) {
 
 // Effets graphiques : la compétence choisie passe en rouge dans les deux graphiques et le tableau
 function surligner(comp) {
+  document.querySelectorAll('#intitulesTable tbody tr').forEach(row => { row.classList.toggle('selectionne', row.cells[0].innerText === comp); row.setAttribute('aria-current', row.cells[0].innerText === comp); });
+  if (!chartPrincipal) return;   // graphiques absents (Chart.js non chargé)
   const ds = chartPrincipal.data.datasets[0];
   if (chartPrincipal.config.type === "line") {   // en points : le point choisi est rouge et plus gros
     ds.pointBackgroundColor = labelsComp.map(c => c === comp ? "#D93A22" : "#8A94A3");
@@ -102,7 +109,6 @@ function surligner(comp) {
     chartPrincipal.update();
     chartPie.data.datasets[0].backgroundColor = chartPie.data.labels.map(label => label===comp ? '#D93A22' : couleurMap.bar[labelsComp.indexOf(label)]);
     chartPie.update();
-    document.querySelectorAll('#intitulesTable tbody tr').forEach(row => { row.classList.toggle('selectionne', row.cells[0].innerText === comp); row.setAttribute('aria-current', row.cells[0].innerText === comp); });
     return;
   }
   chartPrincipal.data.datasets[0].backgroundColor = chartPrincipal.data.datasets[0].data.map((_,i)=> labelsComp[i]===comp ? '#D93A22': couleurMap.bar[i]);
@@ -112,11 +118,10 @@ function surligner(comp) {
 
   chartPie.data.datasets[0].backgroundColor = chartPie.data.labels.map(label => label===comp ? '#D93A22' : couleurMap.bar[labelsComp.indexOf(label)]);
   chartPie.update();
-
-  document.querySelectorAll('#intitulesTable tbody tr').forEach(row => { row.classList.toggle('selectionne', row.cells[0].innerText === comp); row.setAttribute('aria-current', row.cells[0].innerText === comp); });
 }
 
 function switchChart(type){
+  if (!chartPrincipal) return;
   if(chartPrincipal) chartPrincipal.destroy();
   const ctx = document.getElementById("chartPrincipal").getContext("2d");
   const isLine = type==="line";
@@ -186,7 +191,9 @@ async function chargerCouverture() {
   const comps = ["C1", "C2", "C3", "C4"];
   const demontres = comps.map(c => data.filter(ac => ac.id_competence === c && Number(ac.nb_preuves) > 0).length);
   const restants = comps.map((c, i) => data.filter(ac => ac.id_competence === c).length - demontres[i]);
-  new Chart(document.getElementById("chartCouverture"), {
+  const canvas = document.getElementById("chartCouverture");
+  if (!graphiquePossible(canvas)) return;
+  new Chart(canvas, {
     type: "bar",
     data: { labels: comps, datasets: [
       { label: "AC démontrés", data: demontres, backgroundColor: "#D93A22" },
