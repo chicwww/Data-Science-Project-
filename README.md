@@ -98,7 +98,7 @@ Pour arrêter la base : `docker compose down` (les données sont conservées dan
 |---|---|
 | `GET /api/heures` | heures du BUT par compétence |
 | `GET /api/heures-par-annee` | heures par année et par compétence |
-| `GET /api/competences`, `GET /api/competence/:id` | compétences du BUT |
+| `GET /api/competences`, `GET /api/competence/:id` | compétences du BUT (code C1 à C4, minuscules acceptées ; code mal formé : erreur 400) |
 | `GET /api/competence/:id/preuves` | preuves d'une compétence, avec leur source et leurs captures |
 | `GET /api/projets?type=…&techno=…` | projets, filtrables par type et par technologie |
 | `GET /api/projet/:id` | un projet, ses technologies et ses preuves |

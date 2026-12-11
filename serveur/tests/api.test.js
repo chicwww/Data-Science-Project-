@@ -70,6 +70,16 @@ test("les preuves d'une compétence inexistante renvoient 404, pas une liste vid
   assert.ok(corps.error);
 });
 
+test("un code de compétence mal formé est refusé (400), en minuscules il est accepté", async () => {
+  for (const id of ["abc", "C1'", "C12", "1"]) {
+    assert.equal((await get("/api/competence/" + encodeURIComponent(id))).statut, 400, `code « ${id} »`);
+    assert.equal((await get("/api/competence/" + encodeURIComponent(id) + "/preuves")).statut, 400, `code « ${id} »`);
+  }
+  const { statut, corps } = await get("/api/competence/c2");
+  assert.equal(statut, 200);
+  assert.equal(corps.id_competence, "C2");
+});
+
 test("les preuves de C1 ne citent que des apprentissages critiques de C1", async () => {
   const c1 = (await get("/api/competence/C1")).corps;
   const acsDeC1 = new Set(c1.niveaux.flatMap(n => n.acs.map(ac => ac.code_ac)));

@@ -79,6 +79,14 @@ function identifiantValide(id) {
   return /^[0-9]{1,10}$/.test(id) && Number(id) >= 1 && Number(id) <= ID_MAX;
 }
 
+// Un code de compétence s'écrit C suivi d'un chiffre (C1 à C4 dans le référentiel).
+// Les minuscules sont acceptées (c2 devient C2) ; un code mal formé ("abc", "C1'") est une requête
+// mal formée (400), alors qu'un code bien formé mais absent (C9) reste une compétence non trouvée (404).
+function codeCompetence(id) {
+  const code = String(id).toUpperCase();
+  return /^C[0-9]$/.test(code) ? code : null;
+}
+
 async function afficherTable(pool, nomTable) {
   // Un nom de table ne peut pas passer par $1 : on n'accepte que les tables de la liste (anti-injection SQL)
   if (!TABLES_AUTORISEES.includes(nomTable)) {
@@ -148,7 +156,10 @@ async function startServer() {
 
     // Route API : description d'une compétence spécifique
     app.get("/api/competence/:id", async (req, res) => {
-      const { id } = req.params; // ex: C1, C2...
+      const id = codeCompetence(req.params.id); // ex: C1, C2...
+      if (!id) {
+        return res.status(400).json({ error: "Code de compétence invalide (attendu : C1 à C4)" });
+      }
       try {
         const competence = await pool.query(
           "SELECT id_competence, verbe, intitule, parcours FROM competence WHERE id_competence = $1;", [id]);
@@ -343,7 +354,10 @@ async function startServer() {
 
     // Les preuves d'une compétence (C1 à C4), avec leur source
     app.get("/api/competence/:id/preuves", async (req, res) => {
-      const { id } = req.params;
+      const id = codeCompetence(req.params.id);
+      if (!id) {
+        return res.status(400).json({ error: "Code de compétence invalide (attendu : C1 à C4)" });
+      }
       try {
         // Même règle que /api/competence/:id : une compétence absente du référentiel donne 404,
         // pour ne pas confondre « compétence inconnue » et « compétence sans preuve » (liste vide).
