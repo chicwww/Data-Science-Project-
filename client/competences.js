@@ -11,6 +11,17 @@ const couleurMap = {
   line: ["#12161C", "#4A5361", "#8A94A3", "#CBD2DB"]
 };
 
+// Graphique principal (barres ou points) : unité des heures sur l'axe et dans l'info-bulle
+const axesHeures = {
+  y: { beginAtZero: true, title: { display: true, text: "Heures de formation" } },
+  x: { title: { display: true, text: "Compétences" } }
+};
+const infoBulleHeures = { callbacks: {
+  title: items => `${items[0].label} · ${intitulesComp[items[0].dataIndex] ?? ""}`,
+  label: ctx => ` ${ctx.parsed.y.toLocaleString("fr-FR")} h`
+} };
+let intitulesComp = [];
+
 async function loadData() {
   const data = await chargerJSON("/api/heures");   // fetch + console.log (commun.js)
 
@@ -21,6 +32,7 @@ async function loadData() {
 
   labelsComp = competenceOrder;
   heuresComp = filteredComp.map(d => Number(d.total_heures));
+  intitulesComp = filteredComp.map(d => d.intitule);
 
   // Tableau
   const tbody = document.querySelector("#intitulesTable tbody");
@@ -49,8 +61,8 @@ async function loadData() {
     data: { labels: labelsComp, datasets: [{ label: "Total d'heures", data: heuresComp, backgroundColor: couleurMap.bar, borderColor: "white", borderWidth: 2 }] },
     options: {
       responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false},title:{display:true,text:"Heures par compétence (barres)"}},
-      scales:{y:{beginAtZero:true},x:{title:{display:true,text:"Compétences"}}},
+      plugins:{legend:{display:false},title:{display:true,text:"Heures par compétence (barres)"}, tooltip: infoBulleHeures},
+      scales: axesHeures,
       onClick:(evt,elements)=>{ if(elements.length>0) highlightSelection(labelsComp[elements[0].index]); }
     }
   });
@@ -149,8 +161,8 @@ function switchChart(type){
     },
     options:{
       responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}, title:{display:true,text: isLine ? "Heures par compétence (points)" : "Heures par compétence (barres)"}},
-      scales:{y:{beginAtZero:true}, x:{title:{display:true,text:"Compétences"}}},
+      plugins:{legend:{display:false}, title:{display:true,text: isLine ? "Heures par compétence (points)" : "Heures par compétence (barres)"}, tooltip: infoBulleHeures},
+      scales: axesHeures,
       onClick:(evt,elements)=>{ if(elements.length>0) highlightSelection(labelsComp[elements[0].index]); }
     }
   });
