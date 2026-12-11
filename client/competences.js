@@ -73,25 +73,30 @@ async function loadData() {
 }
 
 async function highlightSelection(comp) {
+  const description = document.getElementById("description");
+  const zonePreuves = document.getElementById("preuves");
+  zonePreuves.setAttribute("aria-busy", "true");
+  zonePreuves.innerHTML = `<p class="secondaire">Chargement des preuves de ${esc(comp)}…</p>`;
   try {
-    const data = await chargerJSON(`/api/competence/${comp}`);
-    if (data.error) {
-      document.getElementById("description").innerText = "Description non disponible.";
-    } else {
-      // Référentiel national : composantes essentielles, puis niveaux et leurs AC
-      document.getElementById("description").innerHTML = `
-        <p class="secondaire petit">${esc(data.verbe)}${data.parcours ? " · parcours " + esc(data.parcours) : " · tronc commun"}</p>
-        <h2>${esc(data.id_competence)} · ${esc(data.intitule)}</h2>
-        <h3>Composantes essentielles</h3>
-        <ul class="petit">${data.composantes.map(c => `<li>${esc(c.libelle)}</li>`).join("")}</ul>
-        ${data.niveaux.map(n => `
-          <h3>Niveau ${n.numero} · ${esc(n.intitule)} <span class="secondaire petit">(${esc(n.id_annee)})</span></h3>
-          <ul class="petit acs">${n.acs.map(ac => `<li><strong>${esc(ac.code_ac)}</strong> ${esc(ac.intitule)}
-            ${pastille(ac.auto_evaluation, "Auto-évaluation : ")}${pastille(ac.visa_tuteur, "Visa du tuteur : ")}</li>`).join("")}</ul>`).join("")}`;
-    }
+    const data = await chargerJSON(`/api/competence/${comp}`);   // une erreur 404 ou 500 lève une exception (commun.js)
+    // Référentiel national : composantes essentielles, puis niveaux et leurs AC
+    description.innerHTML = `
+      <p class="secondaire petit">${esc(data.verbe)}${data.parcours ? " · parcours " + esc(data.parcours) : " · tronc commun"}</p>
+      <h2>${esc(data.id_competence)} · ${esc(data.intitule)}</h2>
+      <h3>Composantes essentielles</h3>
+      <ul class="petit">${data.composantes.map(c => `<li>${esc(c.libelle)}</li>`).join("")}</ul>
+      ${data.niveaux.map(n => `
+        <h3>Niveau ${n.numero} · ${esc(n.intitule)} <span class="secondaire petit">(${esc(n.id_annee)})</span></h3>
+        <ul class="petit acs">${n.acs.map(ac => `<li><strong>${esc(ac.code_ac)}</strong> ${esc(ac.intitule)}
+          ${pastille(ac.auto_evaluation, "Auto-évaluation : ")}${pastille(ac.visa_tuteur, "Visa du tuteur : ")}</li>`).join("")}</ul>`).join("")}`;
     afficherPreuves(await chargerJSON(`/api/competence/${comp}/preuves`));
-  } catch {
-    document.getElementById("description").innerText = "Erreur de connexion à la base.";
+  } catch (err) {
+    // Les deux zones affichent l'erreur : on ne laisse pas les preuves de la compétence précédente
+    console.error(err);
+    afficherErreur(description, `Impossible de charger la compétence ${comp} : ${err.message}.`);
+    afficherErreur(zonePreuves, "Impossible de charger les preuves. Vérifiez que le serveur est lancé.");
+  } finally {
+    zonePreuves.removeAttribute("aria-busy");
   }
 
   selection = comp;
@@ -211,5 +216,13 @@ async function chargerCouverture() {
   });
 }
 
-loadData().then(() => highlightSelection("C1"));   // C1 sélectionnée au chargement
-chargerCouverture();
+loadData().then(() => highlightSelection("C1"))   // C1 sélectionnée au chargement
+  .catch(err => {
+    console.error(err);
+    afficherErreur(document.querySelector("#intitulesTable tbody").closest("section"),
+      "Impossible de charger les heures par compétence. Vérifiez que le serveur est lancé.");
+  });
+chargerCouverture().catch(err => {
+  console.error(err);
+  afficherErreur(document.getElementById("chartCouverture").parentElement);
+});
