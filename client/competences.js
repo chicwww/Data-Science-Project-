@@ -214,7 +214,7 @@ async function chargerCouverture() {
     type: "bar",
     data: { labels: comps, datasets: [
       { label: "AC démontrés", data: demontres, backgroundColor: "#D93A22" },
-      { label: "AC sans preuve", data: restants, backgroundColor: "#CBD2DB" }] },
+      { label: "AC sans preuve", data: restants, backgroundColor: GRIS_CLAIR, borderColor: CONTOUR_GRIS, borderWidth: 1 }] },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: "y",
       interaction: { mode: "index", axis: "y", intersect: false },
       plugins: { tooltip: { callbacks: {

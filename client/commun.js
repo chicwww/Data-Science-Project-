@@ -57,6 +57,11 @@ function graphiquePossible(canvas) {
   return false;
 }
 
+// Le gris clair des graphiques (#CBD2DB) est peu visible sur fond blanc (contraste 1,5:1) :
+// les barres de cette couleur reçoivent un contour plus foncé (3:1), pour que leur forme se voie.
+const GRIS_CLAIR = "#CBD2DB";
+const CONTOUR_GRIS = "#8A94A3";
+
 // Réglages communs des graphiques : nombres au format français (1 200 et non 1,200) et police du site
 if (window.Chart) {
   Chart.defaults.locale = "fr-FR";

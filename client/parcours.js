@@ -81,7 +81,7 @@ async function chargerHeuresParAnnee() {
   const verbe = id => referentiel.find(c => c.id_competence === id)?.verbe;
   const annees = ["BUT1", "BUT2", "BUT3"];
   const competences = ["C1", "C2", "C3", "C4"];
-  const couleurs = ["#12161C", "#4A5361", "#D93A22", "#CBD2DB"];
+  const couleurs = ["#12161C", "#4A5361", "#D93A22", GRIS_CLAIR];
 
   // Un jeu de données (une couleur) par compétence, une barre par année
   const datasets = competences.map((c, i) => ({
@@ -90,7 +90,9 @@ async function chargerHeuresParAnnee() {
       const ligne = data.find(d => d.id_annee === a && d.id_competence === c);
       return ligne ? Number(ligne.total_heures) : 0;     // total_heures arrive en texte
     }),
-    backgroundColor: couleurs[i]
+    backgroundColor: couleurs[i],
+    borderColor: couleurs[i] === GRIS_CLAIR ? CONTOUR_GRIS : couleurs[i],   // contour visible pour C4
+    borderWidth: 1
   }));
 
   const canvas = document.getElementById("graphique-annees");

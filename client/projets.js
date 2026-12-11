@@ -55,8 +55,10 @@ async function chargerProjets() {
 function surlignerTechno() {
   if (!graphiqueTechnos) return;
   const choisie = choixTechno.value;
-  graphiqueTechnos.data.datasets[0].backgroundColor = graphiqueTechnos.data.labels
-    .map(nom => !choisie || nom === choisie ? "#D93A22" : "#CBD2DB");
+  const misEnAvant = graphiqueTechnos.data.labels.map(nom => !choisie || nom === choisie);
+  graphiqueTechnos.data.datasets[0].backgroundColor = misEnAvant.map(oui => oui ? "#D93A22" : GRIS_CLAIR);
+  graphiqueTechnos.data.datasets[0].borderColor = misEnAvant.map(oui => oui ? "#D93A22" : CONTOUR_GRIS);
+  graphiqueTechnos.data.datasets[0].borderWidth = 1;
   graphiqueTechnos.update();
 }
 
