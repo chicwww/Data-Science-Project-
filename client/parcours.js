@@ -73,14 +73,19 @@ document.querySelectorAll("#filtres-parcours .filtre").forEach(bouton => {
 
 // ---------- 2. Graphique : heures par année et par compétence ----------
 async function chargerHeuresParAnnee() {
-  const data = await chargerJSON("/api/heures-par-annee");
+  const [data, referentiel] = await Promise.all([
+    chargerJSON("/api/heures-par-annee"),
+    chargerJSON("/api/competences")
+  ]);
+  // Légende plus parlante : « C1 · Traiter » au lieu de « C1 » seul
+  const verbe = id => referentiel.find(c => c.id_competence === id)?.verbe;
   const annees = ["BUT1", "BUT2", "BUT3"];
   const competences = ["C1", "C2", "C3", "C4"];
   const couleurs = ["#12161C", "#4A5361", "#D93A22", "#CBD2DB"];
 
   // Un jeu de données (une couleur) par compétence, une barre par année
   const datasets = competences.map((c, i) => ({
-    label: c,
+    label: verbe(c) ? `${c} · ${verbe(c)}` : c,
     data: annees.map(a => {
       const ligne = data.find(d => d.id_annee === a && d.id_competence === c);
       return ligne ? Number(ligne.total_heures) : 0;     // total_heures arrive en texte
