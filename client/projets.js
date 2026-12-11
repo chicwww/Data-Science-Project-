@@ -18,6 +18,8 @@ async function chargerProjets() {
   history.replaceState(null, "", parametres.toString() ? `?${parametres}` : location.pathname);
 
   const liste = document.getElementById("liste-projets");
+  const compteur = document.getElementById("nb-projets");   // annoncé aux lecteurs d'écran (aria-live)
+  compteur.textContent = "";
   liste.setAttribute("aria-busy", "true");
   liste.innerHTML = `<p class="secondaire">Chargement des projets…</p>`;
   let projets;
@@ -31,6 +33,8 @@ async function chargerProjets() {
     liste.removeAttribute("aria-busy");
   }
 
+  compteur.textContent = `${projets.length} projet${projets.length > 1 ? "s" : ""} affiché${projets.length > 1 ? "s" : ""}`
+    + (choixTechno.value || choixType.value ? " avec ces filtres" : "");
   if (projets.length === 0) {
     liste.innerHTML = `<p class="secondaire">Aucun projet ne correspond à ces filtres.</p>`;
     return;
