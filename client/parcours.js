@@ -133,9 +133,9 @@ async function chargerCertificats() {
       <div class="detail">
         ${c.description ? `<p class="petit">${esc(c.description)}</p>` : `<p class="secondaire petit">Pas de description pour l'instant.</p>`}
         <ul class="liens petit">
-          ${c.document ? `<li><a href="/preuves/${esc(c.document)}" target="_blank">${c.type === "Distinction" ? "Lire mon texte (PDF)" : "Voir le certificat (PDF)"}</a></li>` : ""}
-          ${c.lien ? `<li><a href="${esc(c.lien)}" target="_blank" rel="noopener">Voir l'annonce officielle</a></li>` : ""}
-          ${c.site_officiel ? `<li><a href="${esc(c.site_officiel)}" target="_blank" rel="noopener">Site officiel</a></li>` : ""}
+          ${c.document ? `<li><a href="/preuves/${esc(c.document)}" target="_blank">${c.type === "Distinction" ? "Lire mon texte (PDF)" : "Voir le certificat (PDF)"}${NOUVEL_ONGLET}</a></li>` : ""}
+          ${c.lien ? `<li><a href="${esc(c.lien)}" target="_blank" rel="noopener">Voir l'annonce officielle${NOUVEL_ONGLET}</a></li>` : ""}
+          ${c.site_officiel ? `<li><a href="${esc(c.site_officiel)}" target="_blank" rel="noopener">Site officiel${NOUVEL_ONGLET}</a></li>` : ""}
         </ul>
       </div>
     </details>`).join("");
@@ -168,7 +168,7 @@ async function chargerPublications() {
         <p><em>${esc(p.ouvrage)}</em>, ${esc(p.editeur)}, ISBN ${esc(p.isbn)}</p>
         <p class="secondaire">${esc(p.resume)}</p>
         ${p.distinction ? `<p class="petit"><strong>Distinction liée :</strong> ${esc(p.distinction)}</p>` : ""}
-        ${p.document ? `<a href="/preuves/${esc(p.document)}" target="_blank">Lire l'extrait (PDF)</a>` : ""}
+        ${p.document ? `<a href="/preuves/${esc(p.document)}" target="_blank">Lire l'extrait (PDF)${NOUVEL_ONGLET}</a>` : ""}
       </div>
     </div>`).join("");
 }

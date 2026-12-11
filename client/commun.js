@@ -26,6 +26,9 @@ function moisAnnee(dateTexte) {
   return `${noms[Number(mois) - 1]} ${annee}`;
 }
 
+// Texte lu seulement par les lecteurs d'écran : prévient qu'un lien ouvre un nouvel onglet
+const NOUVEL_ONGLET = `<span class="masque"> (s'ouvre dans un nouvel onglet)</span>`;
+
 // Captures d'écran d'une preuve : la première en grand, les autres en vignettes.
 // Un clic ouvre l'image en taille réelle dans un nouvel onglet.
 function imagesPreuve(images, titre) {
@@ -33,7 +36,7 @@ function imagesPreuve(images, titre) {
   return `<div class="captures">${images.map((im, i) => `
     <a href="/preuves/${esc(im.fichier)}" target="_blank" class="${i === 0 ? "principale" : "vignette"}">
       <img src="/preuves/${esc(im.fichier)}" alt="${esc(im.legende ?? titre)}" loading="lazy">
-      ${im.legende ? `<span class="petit secondaire">${esc(im.legende)}</span>` : ""}
+      ${im.legende ? `<span class="petit secondaire">${esc(im.legende)}</span>` : ""}${NOUVEL_ONGLET}
     </a>`).join("")}</div>`;
 }
 
