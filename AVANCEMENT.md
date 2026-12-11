@@ -156,6 +156,19 @@ La maquette précède l'architecture. L'architecture précède la partie serveur
 - Le déroulement du TD4 et des séances de projet du 24 novembre, du 30 novembre et du 2 décembre reste à confirmer : ils ne sont pas marqués terminés
 - Reste à faire : rattacher les autres preuves réelles des fiches portfolio, compléter les certificats sans date et relire `data/projets.csv`
 
+### Point du 11 décembre
+- Depuis le 3 décembre, l'historique Git montre l'ajout de la SAÉ 3.03 (4 décembre), de la SAÉ 3.04 (5 décembre) et des preuves du stage (6 décembre), puis deux corrections de l'API le 10 décembre (identifiants mal formés refusés avec une erreur 400, erreur 404 pour les preuves d'une compétence absente) ; la base compte 60 preuves (route `/api/sante`)
+- Changements poussés aujourd'hui, toujours dans la tâche « Tests, corrections et amélioration de l'interface » :
+  - robustesse : Chart.js chargé dans une version fixée (4.5.1) ; sans Chart.js, un message remplace chaque graphique et le reste de la page fonctionne ; messages d'erreur ajoutés pour le détail d'un projet, la page Compétences, les outils de l'accueil et le tableau des langues
+  - interactions : nombre de projets affiché et annoncé, lien de l'accueil vers le détail du dernier projet (`projets.html?projet=…`), détail de la frise ramené à l'écran sur téléphone
+  - graphiques : axe et info-bulle en heures sur le graphique principal des compétences, verbe des compétences dans la légende des heures par année, contour visible sur les barres gris clair
+  - accessibilité : état des boutons de filtre (`aria-pressed`), liens vers un nouvel onglet signalés, légende et en-têtes du tableau des langues
+  - API et tests : code de compétence mal formé refusé (400), filtre répété refusé sur `/api/projets` (400), tests de cohérence entre routes ; 18 tests passent en local
+  - README (technologies retenues, section Accessibilité) et `data/README.md` (différences entre les brouillons CSV et la base)
+- L'interrogation est prévue aujourd'hui, à la fin du cours : son déroulement est à confirmer, elle reste « À faire » dans le suivi
+- Le déroulement du TD4 et des séances de projet du 24 novembre, du 30 novembre et du 2 décembre reste à confirmer
+- Reste à faire : des preuves pour les 4 projets qui n'en ont pas encore (atlas démographique, portfolio, BRICOLIB, FactoryFlow), les certificats sans date et la relecture de `data/projets.csv`
+
 ### TD2, 23 novembre
 - Cours sur l'architecture client-serveur : rôle du client, du serveur et du SGBD, protocole HTTP, méthodes et CRUD, codes de statut, routes et paramètres, format JSON, injection SQL et validation des données
 - Comparaison de Laragon et Docker
