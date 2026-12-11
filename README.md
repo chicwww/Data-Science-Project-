@@ -28,13 +28,14 @@ Un premier brouillon de la liste des projets est disponible dans `data/projets.c
 
 ## Technologies et bibliothèques
 
-À confirmer au fil des séances (architecture et partie serveur au TD2 et TD3). Pour l'instant :
+Choisies au TD3 du 24 novembre (voir `AVANCEMENT.md`, partie « Retards, difficultés et changements de planning ») ; l'option Flask fournie en exemple n'est pas retenue :
 
 - HTML et CSS pour la structure et la mise en page
 - JavaScript pour les interactions
 - PostgreSQL pour la base de données
 - Node.js avec Express pour le serveur (routes de l'API)
-- Chart.js pour les graphiques
+- Chart.js 4.5.1 pour les graphiques (chargé depuis un CDN)
+- Le module de test intégré à Node.js et GitHub Actions pour les tests de l'API
 - Docker pour lancer la base PostgreSQL dans un conteneur
 - Git et GitHub pour le suivi du projet
 
@@ -114,6 +115,17 @@ Pour arrêter la base : `docker compose down` (les données sont conservées dan
 Une route de l'API qui n'existe pas renvoie une erreur 404 au format JSON.
 
 Les images (`/preuves/<fichier>`) et les pages sont servies par la route statique du dossier `client/`.
+
+## Accessibilité
+
+Ce qui est en place dans les pages du dossier `client/` :
+
+- Navigation au clavier : lien « Aller au contenu » en tête de chaque page, contour de focus visible, étapes de la frise et lignes du tableau des compétences sélectionnables avec Tab puis Entrée ou Espace.
+- Lecteurs d'écran : page en cours signalée dans le menu (`aria-current`), boutons de filtre avec leur état (`aria-pressed`), nombre de projets annoncé à chaque changement de filtre, liens qui ouvrent un nouvel onglet signalés, messages d'erreur annoncés (`role="alert"`).
+- Graphiques : chaque graphique a une description (`role="img"` et `aria-label`), les heures par compétence sont reprises dans un tableau, et les barres gris clair ont un contour plus foncé pour rester visibles sur fond blanc.
+- Préférences du système : défilement sans animation si l'utilisateur a demandé moins d'animations.
+
+Non vérifié pour l'instant : un passage complet avec un vrai lecteur d'écran (NVDA ou VoiceOver).
 
 ## Organisation du dépôt
 
