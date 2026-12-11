@@ -58,9 +58,17 @@ function surlignerTechno() {
 
 // ---------- 2. Détail d'un projet : route /api/projet/:id ----------
 async function chargerDetail(id) {
-  const p = await chargerJSON(`/api/projet/${id}`);
   const zone = document.getElementById("detail-projet");
   zone.hidden = false;
+  let p;
+  try {
+    p = await chargerJSON(`/api/projet/${id}`);
+  } catch (err) {
+    // Projet supprimé, identifiant faux ou serveur arrêté : message dans la zone au lieu d'une erreur muette
+    console.error(err);
+    afficherErreur(zone, `Impossible d'afficher ce projet : ${err.message}.`);
+    return;
+  }
   zone.innerHTML = `
     <button class="filtre fermer" id="fermer-detail" aria-label="Fermer le détail du projet">Fermer</button>
     <h2 tabindex="-1">${esc(p.titre)}</h2>
