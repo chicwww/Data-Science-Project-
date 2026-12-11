@@ -117,11 +117,8 @@ async function chargerHeuresParAnnee() {
 }
 
 // ---------- 3. Certificats et langues ----------
-async function chargerCertificatsEtLangues() {
-  const [certificats, langues] = await Promise.all([
-    chargerJSON("/api/certificats"),
-    chargerJSON("/api/langues")
-  ]);
+async function chargerCertificats() {
+  const certificats = await chargerJSON("/api/certificats");
 
   // Chaque carte est un <details> : un clic sur le résumé déplie la description et les liens
   document.getElementById("certificats").innerHTML = certificats.map(c => `
@@ -143,8 +140,20 @@ async function chargerCertificatsEtLangues() {
       </div>
     </details>`).join("");
 
-  document.getElementById("langues").innerHTML = langues
-    .map(l => `<tr><td>${esc(l.nom)}</td><td>${esc(l.niveau)}</td></tr>`).join("");
+}
+
+// Langues : chargées à part, pour qu'une erreur sur les certificats ne vide pas ce tableau (et inversement)
+async function chargerLangues() {
+  const corps = document.getElementById("langues");
+  try {
+    const langues = await chargerJSON("/api/langues");
+    corps.innerHTML = langues.length === 0
+      ? `<tr><td colspan="2" class="secondaire">Aucune langue renseignée.</td></tr>`
+      : langues.map(l => `<tr><td>${esc(l.nom)}</td><td>${esc(l.niveau)}</td></tr>`).join("");
+  } catch (err) {
+    console.error(err);
+    corps.innerHTML = `<tr><td colspan="2" class="erreur" role="alert">Impossible de charger les langues.</td></tr>`;
+  }
 }
 
 // ---------- 4. Publications ----------
@@ -171,4 +180,5 @@ chargerHeuresParAnnee().catch(err => {
   console.error(err);
   afficherErreur(document.getElementById("graphique-annees").parentElement);
 });
-chargerCertificatsEtLangues().catch(err => { console.error(err); afficherErreur(document.getElementById("certificats")); });
+chargerCertificats().catch(err => { console.error(err); afficherErreur(document.getElementById("certificats")); });
+chargerLangues();
