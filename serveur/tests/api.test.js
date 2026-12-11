@@ -138,3 +138,23 @@ test("chaque image ou PDF cité dans la base est bien servi par le site", async 
   }
   assert.deepEqual(manquants, [], "fichiers absents de client/preuves/");
 });
+
+// Cohérence entre routes : deux graphiques du site montrent les mêmes heures sous deux angles
+// (page Compétences : total par compétence ; page Parcours : par année). Leurs totaux doivent concorder.
+test("les heures par année additionnées donnent les heures par compétence", async () => {
+  const totaux = (await get("/api/heures")).corps;
+  const parAnnee = (await get("/api/heures-par-annee")).corps;
+  for (const c of totaux) {
+    const somme = parAnnee.filter(l => l.id_competence === c.id_competence)
+      .reduce((s, l) => s + Number(l.total_heures), 0);
+    assert.equal(somme, Number(c.total_heures), `heures de ${c.id_competence}`);
+  }
+});
+
+test("chaque SAÉ citée par un projet existe dans le programme national", async () => {
+  const codes = new Set((await get("/api/sae")).corps.map(s => s.code_sae));
+  const projets = (await get("/api/projets")).corps;
+  for (const p of projets.filter(p => p.code_sae)) {
+    assert.ok(codes.has(p.code_sae), `${p.titre} cite ${p.code_sae}, absente de /api/sae`);
+  }
+});
