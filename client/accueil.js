@@ -27,6 +27,7 @@ async function chargerAccueil() {
     <p class="secondaire petit">Dernier projet · ${esc(dernier.type)} · ${esc(dernier.annee ?? "année à confirmer")}</p>
     <h2>${esc(dernier.titre)}</h2>
     <p class="secondaire">${esc(dernier.description)}</p>
+    <p><a href="projets.html?projet=${encodeURIComponent(dernier.id_projet)}">Voir ce projet en détail</a></p>
     <a href="projets.html">Voir tous les projets</a>`;
 
   // 3. Outils : une étiquette par technologie utilisée dans au moins un projet

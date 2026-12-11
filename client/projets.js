@@ -142,4 +142,9 @@ document.getElementById("reinitialiser").addEventListener("click", () => {
 // Filtres lus dans l'adresse (ex. projets.html?techno=Python) : la liste attend le menu des technologies
 const typeDemande = new URLSearchParams(location.search).get("type");
 if (typeDemande && [...choixType.options].some(o => o.value === typeDemande)) choixType.value = typeDemande;
-chargerTechnologies().finally(chargerProjets);
+// projets.html?projet=12 ouvre directement le détail de ce projet (lien « Voir ce projet » de l'accueil)
+const projetDemande = new URLSearchParams(location.search).get("projet");
+chargerTechnologies().finally(async () => {
+  await chargerProjets();
+  if (projetDemande && /^[0-9]+$/.test(projetDemande)) chargerDetail(projetDemande);
+});
