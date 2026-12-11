@@ -29,6 +29,14 @@ test("un type de projet inconnu est refusé (400)", async () => {
   assert.equal(statut, 400);
 });
 
+test("un filtre répété ou donné sous forme d'objet est refusé (400)", async () => {
+  for (const q of ["techno=Python&techno=R", "type=Projet%20personnel&type=Projet%20personnel", "techno%5Ba%5D=1"]) {
+    const { statut, corps } = await get("/api/projets?" + q);
+    assert.equal(statut, 400, q);
+    assert.match(corps.error, /une seule fois/);
+  }
+});
+
 test("un identifiant de projet non numérique est refusé (400)", async () => {
   const { statut } = await get("/api/projet/abc");
   assert.equal(statut, 400);

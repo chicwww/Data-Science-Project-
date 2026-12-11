@@ -100,7 +100,7 @@ Pour arrêter la base : `docker compose down` (les données sont conservées dan
 | `GET /api/heures-par-annee` | heures par année et par compétence |
 | `GET /api/competences`, `GET /api/competence/:id` | compétences du BUT (code C1 à C4, minuscules acceptées ; code mal formé : erreur 400) |
 | `GET /api/competence/:id/preuves` | preuves d'une compétence, avec leur source et leurs captures |
-| `GET /api/projets?type=…&techno=…` | projets, filtrables par type et par technologie |
+| `GET /api/projets?type=…&techno=…` | projets, filtrables par type et par technologie (un filtre répété est refusé avec une erreur 400) |
 | `GET /api/projet/:id` | un projet, ses technologies et ses preuves |
 | `GET /api/technologies` | technologies et nombre de projets |
 | `GET /api/formations`, `GET /api/experiences` | parcours |

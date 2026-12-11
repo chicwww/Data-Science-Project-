@@ -203,6 +203,13 @@ async function startServer() {
     // Projets, avec filtres facultatifs : /api/projets?type=Projet personnel&techno=Python
     const TYPES_PROJET = ["Projet de formation", "Projet personnel"];
     app.get("/api/projets", async (req, res) => {
+      // ?techno=Python&techno=R ou ?techno[a]=1 arrivent en tableau ou en objet : PostgreSQL les recevait
+      // tels quels et la liste revenait vide sans explication. Chaque filtre doit être un texte unique.
+      for (const nom of ["type", "techno"]) {
+        if (req.query[nom] !== undefined && typeof req.query[nom] !== "string") {
+          return res.status(400).json({ error: `Le filtre ${nom} doit être donné une seule fois, sous forme de texte` });
+        }
+      }
       const type = req.query.type || null;     // null = pas de filtre
       const techno = req.query.techno || null;
 
