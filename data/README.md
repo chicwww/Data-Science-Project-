@@ -46,8 +46,14 @@ Le niveau de maîtrise n'est pas encore renseigné : il sera ajouté seulement u
 | `projets.csv` | `projet`, `projet_technologie` |
 | `competences.csv` | `technologie` (le nombre de projets est calculé par la route `/api/technologies`) |
 
+Différences relevées entre ces brouillons et la base (vérifiées le 11 décembre avec les routes de l'API) :
+
+- La base contient 10 projets, `projets.csv` en liste 4 : les projets de SAÉ ont été ajoutés directement dans `bdd/init_db.sql`.
+- Le type `Stage` de `projets.csv` n'existe pas dans la base : le type de projet n'accepte que `Projet de formation` et `Projet personnel` (type `type_projet`), et un stage est enregistré comme une expérience (table `experience`).
+- Le lien entre projets et apprentissages critiques passe par les preuves (tables `preuve` et `preuve_ac`) : 6 projets sur 10 ont au moins une preuve ; l'atlas démographique, le portfolio, BRICOLIB et FactoryFlow n'en ont pas encore.
+
 ## Prochaines étapes
 
 - Compléter les années et relire chaque ligne
 - Ajouter le fichier `parcours.csv` et les niveaux de maîtrise dans `competences.csv`
-- Relier chaque projet aux apprentissages critiques du référentiel BUT SD
+- Ajouter des preuves pour les 4 projets qui n'en ont pas encore, afin de les relier aux apprentissages critiques du référentiel BUT SD
