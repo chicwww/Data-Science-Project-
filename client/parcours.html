@@ -26,10 +26,10 @@
   <h1>Mon parcours</h1>
   <p class="secondaire">Formations et expériences, de la plus récente à la plus ancienne. Un clic sur une étape affiche son détail.</p>
 
-  <div class="filtres" id="filtres-parcours">
-    <button class="filtre actif" data-type="Tout">Tout</button>
-    <button class="filtre" data-type="Formation">Formation</button>
-    <button class="filtre" data-type="Expérience">Expérience</button>
+  <div class="filtres" id="filtres-parcours" role="group" aria-label="Afficher dans la frise">
+    <button class="filtre actif" data-type="Tout" aria-pressed="true">Tout</button>
+    <button class="filtre" data-type="Formation" aria-pressed="false">Formation</button>
+    <button class="filtre" data-type="Expérience" aria-pressed="false">Expérience</button>
   </div>
 
   <section class="deux-colonnes">

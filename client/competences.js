@@ -171,8 +171,10 @@ function switchChart(type){
 }
 
 function setActive(id){
-  document.querySelectorAll(".filtres .filtre").forEach(b=>b.classList.remove("actif"));
-  document.getElementById(id).classList.add("actif");
+  document.querySelectorAll(".filtres .filtre").forEach(b => {
+    b.classList.toggle("actif", b.id === id);
+    b.setAttribute("aria-pressed", b.id === id);   // bouton choisi annoncé aux lecteurs d'écran
+  });
 }
 
 document.getElementById("btnBarres").addEventListener("click",()=>{ setActive("btnBarres"); switchChart("bar"); });

@@ -65,8 +65,10 @@ function afficherDetail(index, defiler = false) {
 // Boutons de filtre Tout / Formation / Expérience
 document.querySelectorAll("#filtres-parcours .filtre").forEach(bouton => {
   bouton.addEventListener("click", () => {
-    document.querySelectorAll("#filtres-parcours .filtre").forEach(b => b.classList.remove("actif"));
-    bouton.classList.add("actif");
+    document.querySelectorAll("#filtres-parcours .filtre").forEach(b => {
+      b.classList.toggle("actif", b === bouton);
+      b.setAttribute("aria-pressed", b === bouton);   // filtre actif annoncé aux lecteurs d'écran
+    });
     afficherFrise(bouton.dataset.type);
   });
 });
