@@ -74,7 +74,7 @@ Le serveur étant lancé (`npm start`), dans un second terminal :
 cd serveur
 npm test
 ```
-Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 (un identifiant mal formé comme `1.5` ou `99999999999` est refusé avec 400 au lieu de provoquer une erreur 500 de la base), la résistance du filtre à une tentative d'injection SQL, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
+Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 (un identifiant mal formé comme `1.5` ou `99999999999` est refusé avec 400 au lieu de provoquer une erreur 500 de la base), la résistance du filtre à une tentative d'injection SQL, l'absence de pile d'appels dans les erreurs et d'en-tête `X-Powered-By`, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
 
 Les mêmes tests sont lancés automatiquement par GitHub Actions à chaque envoi sur `main` et à chaque pull request (`.github/workflows/tests.yml`) : une base PostgreSQL 16 jetable est créée, le serveur est démarré, puis `npm test` est exécuté. Le résultat est visible dans l'onglet **Actions** du dépôt et sur le badge en haut de cette page.
 
@@ -112,7 +112,7 @@ Pour arrêter la base : `docker compose down` (les données sont conservées dan
 | `GET /api/sae` | SAÉ du programme national et compétences ciblées |
 | `GET /api/sante` | état du serveur et de la base (nombre de preuves), code 503 si la base ne répond pas |
 
-Une route de l'API qui n'existe pas renvoie une erreur 404 au format JSON.
+Une route de l'API qui n'existe pas renvoie une erreur 404 au format JSON. Une adresse mal encodée (par exemple `/api/preuve/%E0`) renvoie une erreur 400 au format JSON : le détail de l'erreur reste dans le terminal du serveur et n'est jamais envoyé au navigateur (ni pile d'appels, ni chemin des fichiers). L'en-tête `X-Powered-By` est retiré des réponses.
 
 Les images (`/preuves/<fichier>`) et les pages sont servies par la route statique du dossier `client/`.
 

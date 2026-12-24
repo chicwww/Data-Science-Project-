@@ -158,3 +158,23 @@ test("chaque SAÉ citée par un projet existe dans le programme national", async
     assert.ok(codes.has(p.code_sae), `${p.titre} cite ${p.code_sae}, absente de /api/sae`);
   }
 });
+
+// Adresse mal encodée : Express ne peut pas décoder le paramètre. Avant le gestionnaire d'erreurs,
+// la réponse était la page HTML d'Express avec la pile d'appels et les chemins du serveur.
+test("une adresse mal encodée renvoie une erreur JSON 400, sans pile d'appels ni chemin du serveur", async () => {
+  for (const route of ["/api/preuve/%E0%A4%A", "/api/projet/%ZZ", "/api/competence/%E0/preuves"]) {
+    const res = await fetch(BASE + route);
+    const texte = await res.text();
+    assert.equal(res.status, 400, route);
+    assert.match(res.headers.get("content-type"), /application\/json/, route);
+    assert.deepEqual(JSON.parse(texte), { error: "Requête mal formée" }, route);
+    assert.doesNotMatch(texte, /node_modules|URIError|at /, route);
+  }
+});
+
+test("les réponses n'annoncent pas le cadriciel du serveur (pas d'en-tête X-Powered-By)", async () => {
+  for (const route of ["/api/sante", "/api/route-inconnue", "/index.html"]) {
+    const res = await fetch(BASE + route);
+    assert.equal(res.headers.get("x-powered-by"), null, route);
+  }
+});
