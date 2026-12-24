@@ -6,6 +6,7 @@ const { Pool, Client } = pkg;
 
 const app = express();
 const PORT = 3000;
+app.disable("x-powered-by"); // n'annonce pas « Express » dans chaque réponse (liste de sécurité d'Express)
 
 // ==============================
 // 1️⃣ Configuration PostgreSQL
@@ -459,6 +460,18 @@ async function startServer() {
     // Route API inconnue : réponse JSON 404 (au lieu de la page HTML d'Express), après toutes les routes
     app.use("/api", (req, res) => {
       res.status(404).json({ error: `Route inconnue : ${req.method} ${req.originalUrl}` });
+    });
+
+    // Gestionnaire d'erreurs, déclaré en dernier (quatre arguments) : sans lui, une adresse mal
+    // encodée (/api/preuve/%E0) renvoyait la page HTML d'Express avec la pile d'appels et les chemins
+    // du serveur, car NODE_ENV n'est pas « production ». Le détail reste dans le terminal seulement.
+    app.use((err, req, res, next) => {
+      if (res.headersSent) return next(err);   // réponse déjà commencée : Express ferme la connexion
+      const statut = err.status >= 400 && err.status < 500 ? err.status : 500;
+      if (statut === 500) console.error(err);
+      const message = statut === 500 ? "Erreur interne du serveur" : "Requête mal formée";
+      if (req.path.startsWith("/api")) return res.status(statut).json({ error: message });
+      res.status(statut).type("text").send(message);
     });
 
     app.listen(PORT, () => {
