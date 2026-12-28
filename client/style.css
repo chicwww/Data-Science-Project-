@@ -21,6 +21,7 @@ h3 { font-size: 18px; }
 p { margin: 0 0 12px; }
 a { color: var(--accent-fonce); }
 .secondaire { color: var(--gris); }
+.chapeau { font-size: 18px; }                                 /* phrase de présentation sous le titre */
 .petit { font-size: 14px; }
 .erreur { color: var(--accent-fonce); font-weight: 600; }
 
@@ -77,8 +78,15 @@ label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 4px; }
 
 /* ---------- Graphiques et images ---------- */
 .graphique { position: relative; height: 320px; }
+/* Hauteurs propres à un graphique : classes plutôt qu'attributs style="", que la politique de
+   sécurité du contenu (en-tête Content-Security-Policy, voir server.js) bloquerait. Deux classes
+   gardent la priorité sur la règle .graphique pour téléphone, comme l'ancien attribut. */
+.graphique.graphique-couverture { height: 240px; }
+.graphique.graphique-technos { height: 560px; }
 .preuve img { width: 100%; border-radius: 6px; border: 1px solid var(--bord); margin-bottom: 8px; }
 .carte.preuve { align-self: start; }
+#detail-projet { margin-top: 20px; }
+.bas { align-self: flex-end; }                                /* bouton aligné sur le bas des menus */
 .captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
 .captures a { text-decoration: none; display: block; min-width: 0; }
 .captures .principale { grid-column: 1 / -1; }

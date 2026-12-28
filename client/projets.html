@@ -34,18 +34,18 @@
         <option>Projet de formation</option>
         <option>Projet personnel</option>
       </select></div>
-    <div style="align-self:flex-end"><button class="filtre" id="reinitialiser">Réinitialiser les filtres</button></div>
+    <div class="bas"><button class="filtre" id="reinitialiser">Réinitialiser les filtres</button></div>
   </div>
 
   <section class="deux-colonnes">
     <div>
       <p class="secondaire petit" id="nb-projets" aria-live="polite"></p>
       <div class="grille" id="liste-projets"></div>
-      <div class="carte" id="detail-projet" style="margin-top:20px" hidden></div>
+      <div class="carte" id="detail-projet" hidden></div>
     </div>
     <div class="carte">
       <h3>Nombre de projets par technologie</h3>
-      <div class="graphique" style="height:560px"><canvas id="graphique-technos" role="img" aria-label="Barres horizontales : nombre de projets par technologie. La même information est disponible dans le menu Technologie."></canvas></div>
+      <div class="graphique graphique-technos"><canvas id="graphique-technos" role="img" aria-label="Barres horizontales : nombre de projets par technologie. La même information est disponible dans le menu Technologie."></canvas></div>
     </div>
   </section>
 </main>
