@@ -74,7 +74,7 @@ Le serveur étant lancé (`npm start`), dans un second terminal :
 cd serveur
 npm test
 ```
-Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 (un identifiant mal formé comme `1.5` ou `99999999999` est refusé avec 400 au lieu de provoquer une erreur 500 de la base), la résistance du filtre à une tentative d'injection SQL, l'absence de pile d'appels dans les erreurs et d'en-tête `X-Powered-By`, et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
+Les tests (`serveur/tests/api.test.js`) utilisent le module de test intégré à Node.js : ils vérifient les réponses des routes, les codes d'erreur 400 et 404 (un identifiant mal formé comme `1.5` ou `99999999999` est refusé avec 400 au lieu de provoquer une erreur 500 de la base), la résistance du filtre à une tentative d'injection SQL, l'absence de pile d'appels dans les erreurs et d'en-tête `X-Powered-By`, la présence des en-têtes de sécurité sur chaque réponse (voir « Sécurité des pages » ci-dessous), et que chaque capture, certificat ou PDF cité dans la base existe bien dans `client/preuves/`.
 
 Les mêmes tests sont lancés automatiquement par GitHub Actions à chaque envoi sur `main` et à chaque pull request (`.github/workflows/tests.yml`) : une base PostgreSQL 16 jetable est créée, le serveur est démarré, puis `npm test` est exécuté. Le résultat est visible dans l'onglet **Actions** du dépôt et sur le badge en haut de cette page.
 
@@ -116,6 +116,12 @@ Une route de l'API qui n'existe pas renvoie une erreur 404 au format JSON. Une a
 
 Les images (`/preuves/<fichier>`) et les pages sont servies par la route statique du dossier `client/`.
 
+## Sécurité des pages
+
+Chaque réponse du serveur (pages, images, API, erreurs) porte une politique de sécurité du contenu (en-tête `Content-Security-Policy`) : le navigateur ne charge des scripts que depuis ce serveur et depuis `https://cdn.jsdelivr.net/npm/chart.js@4.5.1/`, des feuilles de style que depuis ce serveur et Google Fonts, et n'exécute aucun script ni style écrit directement dans une page. Si un texte de la base contenait du code et n'était pas échappé, ce code ne serait donc pas exécuté. Le site ne peut pas non plus être affiché dans un cadre d'un autre site (`frame-ancestors 'none'` et `X-Frame-Options: DENY`). Les en-têtes `X-Content-Type-Options: nosniff` et `Referrer-Policy: strict-origin-when-cross-origin` complètent la liste.
+
+Conséquence pour la suite du projet : une mise en forme s'écrit dans `client/style.css` (pas d'attribut `style=""`), un script dans un fichier `.js` (pas de `<script>` sans `src`, pas de `onclick=`), et une nouvelle version de Chart.js ou un nouveau site externe doit être ajouté à la politique dans `serveur/server.js`. Les tests le vérifient pour les cinq pages.
+
 ## Accessibilité
 
 Ce qui est en place dans les pages du dossier `client/` :
@@ -147,5 +153,7 @@ Non vérifié pour l'instant : un passage complet avec un vrai lecteur d'écran 
 - À chaque démarrage, le serveur recrée les tables à partir de `bdd/init_db.sql` : une donnée ajoutée directement dans la base est perdue au redémarrage.
 - Le serveur doit être lancé depuis le dossier `serveur/` (`npm start`), car les chemins vers `client/`, `bdd/` et `.env` sont relatifs à ce dossier.
 - Les graphiques sont des images pour les lecteurs d'écran : chacun a une description, et les valeurs des compétences sont reprises dans un tableau.
+
+- La politique de sécurité du contenu a été vérifiée dans Chromium (graphiques dessinés, script injecté bloqué) avec le fichier de Chart.js 4.5.1 du paquet npm, servi à la place du CDN ; elle reste à confirmer dans Firefox et Safari.
 
 Cette section est mise à jour au fur et à mesure du projet.
