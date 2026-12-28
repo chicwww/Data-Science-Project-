@@ -178,3 +178,57 @@ test("les réponses n'annoncent pas le cadriciel du serveur (pas d'en-tête X-Po
     assert.equal(res.headers.get("x-powered-by"), null, route);
   }
 });
+
+// En-têtes de sécurité : la politique de sécurité du contenu (CSP) et trois en-têtes simples
+// doivent être présents sur les pages, les images, l'API et même les erreurs 404.
+async function politique(route) {
+  const res = await fetch(BASE + route);
+  const csp = res.headers.get("content-security-policy") ?? "";
+  // "script-src 'self' https://…" devient { "script-src": ["'self'", "https://…"] }
+  return { res, directives: Object.fromEntries(csp.split(";").map(d => d.trim().split(/\s+/)).map(([nom, ...sources]) => [nom, sources])) };
+}
+
+test("chaque réponse porte la politique de sécurité du contenu et les en-têtes de protection", async () => {
+  const image = (await get("/api/preuves")).corps.flatMap(p => p.images ?? [])[0];
+  const routes = ["/", "/projets.html", "/style.css", "/api/sante", "/api/route-inconnue", "/api/preuve/%E0"];
+  if (image) routes.push("/preuves/" + encodeURIComponent(image.fichier));
+  for (const route of routes) {
+    const { res, directives } = await politique(route);
+    assert.deepEqual(directives["default-src"], ["'self'"], route);
+    assert.deepEqual(directives["frame-ancestors"], ["'none'"], route);
+    assert.deepEqual(directives["object-src"], ["'none'"], route);
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff", route);
+    assert.equal(res.headers.get("x-frame-options"), "DENY", route);
+    assert.equal(res.headers.get("referrer-policy"), "strict-origin-when-cross-origin", route);
+  }
+});
+
+test("la politique n'autorise ni script ni style en ligne", async () => {
+  const { directives } = await politique("/");
+  for (const nom of ["default-src", "script-src", "style-src"]) {
+    for (const interdit of ["'unsafe-inline'", "'unsafe-eval'", "*", "https:", "data:"]) {
+      assert.ok(!directives[nom].includes(interdit), `${nom} contient ${interdit}`);
+    }
+  }
+});
+
+// Une source de CSP se termine par « / » quand elle autorise tout un dossier (chart.js@4.5.1/).
+function autorisee(url, sources) {
+  return sources.some(s => s.endsWith("/") ? url.startsWith(s) : url === s || url.startsWith(s + "/"));
+}
+
+test("chaque page n'utilise que des scripts et feuilles de style autorisés, et rien en ligne", async () => {
+  const { directives } = await politique("/");
+  for (const page of ["index.html", "parcours.html", "projets.html", "competences.html", "contact.html"]) {
+    const html = await (await fetch(`${BASE}/${page}`)).text();
+    // Sans 'unsafe-inline', ces éléments seraient bloqués par le navigateur.
+    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, `${page} : script en ligne`);
+    assert.doesNotMatch(html, /<style\b|\sstyle=|\son[a-z]+=/i, `${page} : style ou gestionnaire en ligne`);
+    for (const [, src] of html.matchAll(/<script[^>]*\bsrc="(https?:[^"]+)"/g)) {
+      assert.ok(autorisee(src, directives["script-src"]), `${page} : script ${src} non autorisé`);
+    }
+    for (const [, href] of html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(https?:[^"]+)"/g)) {
+      assert.ok(autorisee(href, directives["style-src"]), `${page} : feuille ${href} non autorisée`);
+    }
+  }
+});

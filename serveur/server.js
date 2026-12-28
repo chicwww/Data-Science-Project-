@@ -8,6 +8,36 @@ const app = express();
 const PORT = 3000;
 app.disable("x-powered-by"); // n'annonce pas « Express » dans chaque réponse (liste de sécurité d'Express)
 
+// En-têtes de sécurité ajoutés à toutes les réponses (pages, images, API).
+// La politique de sécurité du contenu (CSP) dit au navigateur d'où il peut charger chaque ressource :
+// si un texte injecté dans une page contenait un <script>, il ne serait pas exécuté.
+// Origines autorisées : ce serveur, Chart.js 4.5.1 sur jsDelivr, la police Google Fonts.
+// Aucun 'unsafe-inline' : les pages n'ont ni script ni attribut style en ligne.
+const POLITIQUE_CONTENU = [
+  "default-src 'self'",                                         // par défaut : seulement ce serveur
+  "script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.5.1/",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self'",
+  "connect-src 'self'",                                         // fetch() vers /api uniquement
+  "object-src 'none'",
+  "base-uri 'self'",                                            // ces trois directives ne se replient pas
+  "form-action 'self'",                                         // sur default-src : elles sont écrites
+  "frame-ancestors 'none'"                                      // le site ne peut pas être mis dans un cadre
+].join("; ");
+
+const EN_TETES_SECURITE = {
+  "Content-Security-Policy": POLITIQUE_CONTENU,
+  "X-Content-Type-Options": "nosniff",                          // le navigateur ne devine pas le type d'un fichier
+  "Referrer-Policy": "strict-origin-when-cross-origin",         // un lien externe ne reçoit que l'origine
+  "X-Frame-Options": "DENY"                                     // équivalent de frame-ancestors pour les anciens navigateurs
+};
+
+app.use((req, res, next) => {
+  res.set(EN_TETES_SECURITE);
+  next();
+});
+
 // ==============================
 // 1️⃣ Configuration PostgreSQL
 // ==============================
