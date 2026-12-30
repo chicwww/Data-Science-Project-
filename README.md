@@ -8,6 +8,12 @@ Projet réalisé à l'issue du module Programmation Web pour la visualisation (B
 
 Francisca Wetimane, étudiante en 3e année de BUT Sciences des Données, parcours VCOD (Visualisation, Conception d'Outils Décisionnels), en alternance. Je travaille en français, en portugais et en anglais.
 
+## Participation à un concours
+
+Mon jeu « Would you sign this? », sur les clauses de contrat, est inscrit au tour 1 de Cheotseon, une exposition en ligne de projets créés avec l'IA. Les résultats sont prévus le 5 février 2027.
+
+<a href="https://cheotseon.com/?booth=entry-mya9p4s9-5d2de&utm_source=badge&utm_medium=embed"><img src="https://cheotseon.com/assets/expo/badge-1st.svg?v=2" alt="Cheotseon Round 1 official entry badge" height="44" /></a>
+
 ## Sujet et objectif
 
 Ce projet est un site web qui met en valeur mes compétences en science des données et en visualisation, pour de futurs employeurs ou de futures formations. Il présente mon parcours, mes projets et mes compétences, et utilise des visualisations de données interactives pour rendre ces informations explorables plutôt que simplement lisibles.
